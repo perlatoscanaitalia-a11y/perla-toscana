@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import SeoHead from '../components/SeoHead.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
@@ -55,5 +56,6 @@ const hideSalesCtas = [
     </main>
     <Footer lang={lang} showSalesCtas={!hideSalesCtas} />
     <CookieBanner lang={lang} />
+    <FloatingWhatsApp lang={lang} />
   </body>
 </html>
