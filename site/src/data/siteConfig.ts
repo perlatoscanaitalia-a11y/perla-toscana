@@ -2,7 +2,6 @@ export const siteConfig = {
   name: 'Perla Toscana',
   siteUrl: 'https://perla-toscana.it',
   placeholders: {
-    avaiBookUrl: 'https://www.avaibook.com/reservas/nueva_reserva.php?cod_alojamiento=398986&lang=it',
     whatsappUrl: 'https://wa.me/393270034324',
     whatsappPhone: '+39\u00a0327\u00a0003\u00a04324',
     phone: '+39\u00a0324\u00a0863\u00a02353',
@@ -38,11 +37,13 @@ export const siteConfig = {
   }
 };
 
-// EN and DE interfaces verified on the live booking engine; only the UI language changes.
-export function getAvaiBookUrl(lang: 'it' | 'en' | 'de') {
-  const url = new URL(siteConfig.placeholders.avaiBookUrl);
-  url.searchParams.set('lang', lang);
-  return url.toString();
+export function getBookingUrl(lang: 'it' | 'en' | 'de') {
+  const messages = {
+    it: 'Buongiorno, vorrei conoscere disponibilità e prezzi per un soggiorno a Perla Toscana. Arrivo: __. Partenza: __. Ospiti: __.',
+    en: 'Hello, I would like to enquire about availability and prices for a stay at Perla Toscana. Arrival: __. Departure: __. Guests: __.',
+    de: 'Guten Tag, ich möchte Verfügbarkeit und Preise für einen Aufenthalt in der Perla Toscana anfragen. Anreise: __. Abreise: __. Gäste: __.'
+  };
+  return 'https://wa.me/393270034324?text=' + encodeURIComponent(messages[lang]);
 }
 
 export function getWhatsAppLinks(lang: 'it' | 'en' | 'de') {

@@ -16,6 +16,20 @@ const dimensions = await sharp(bytes).metadata();
 if (dimensions.width !== page.socialImageWidth || dimensions.height !== page.socialImageHeight) {
   throw new Error(`Montecchio Vesponi: thumbnail dimensions do not match for ${lang}`);
 }
+for (const { image } of page.sections) {
+  if (!image) continue;
+  const full = await sharp(await readFile(join(process.cwd(), 'public', image.src))).metadata();
+  if (full.width !== image.width || full.height !== image.height) {
+    throw new Error(`Montecchio Vesponi: incorrect image dimensions for ${image.src}`);
+  }
+  for (const candidate of image.webpSrc?.split(', ') ?? []) {
+    const [src, descriptor] = candidate.split(' ');
+    const variant = await sharp(await readFile(join(process.cwd(), 'public', src))).metadata();
+    if (variant.width !== Number(descriptor.replace('w', ''))) {
+      throw new Error(`Montecchio Vesponi: incorrect responsive image width for ${src}`);
+    }
+  }
+}
 const schema = [
   ...guideSchema(lang, page).map(entity => entity['@type'] === 'Article' ? {
     ...entity,
@@ -26,9 +40,291 @@ const schema = [
 ].filter(Boolean);
 ---
 <BaseLayout lang={lang} title={page.title} description={page.description} path={page.path} alternatePaths={page.alternatePaths} schema={schema} ogType="article" socialImage={page.socialImage} socialImageAlt={page.socialImageAlt} socialImageWidth={page.socialImageWidth} socialImageHeight={page.socialImageHeight}>
-  <PageContent lang={lang} page={page} />
+  <div class="montecchio-guide">
+    <PageContent lang={lang} page={page} featureFirstSectionImage travelGuide />
+  </div>
 </BaseLayout>
 <style>
+  /* Sample travel-guide presentation: scoped to the Montecchio pages only. */
+  .montecchio-guide :global(.page-hero) {
+    background:
+      radial-gradient(circle at 86% 10%, rgba(166, 83, 50, 0.1), transparent 32%),
+      var(--color-sand);
+  }
+
+  .montecchio-guide :global(.page-hero-inner),
+  .montecchio-guide :global(.content-stack) {
+    width: min(100% - 40px, 1160px);
+    max-width: 1160px;
+  }
+
+  .montecchio-guide :global(.page-hero-inner) {
+    gap: 18px;
+  }
+
+  .montecchio-guide :global(.page-hero h1) {
+    max-width: 1000px;
+    font-size: clamp(2.65rem, 5.6vw, 5.15rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .montecchio-guide :global(.page-hero .lead) {
+    max-width: 820px;
+    font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+    line-height: 1.65;
+  }
+
+  .montecchio-guide :global(.content-stack) {
+    gap: 24px;
+  }
+
+  .montecchio-guide :global(.content-stack > .card) {
+    padding: clamp(24px, 3vw, 36px);
+    border-color: rgba(102, 114, 77, 0.17);
+    border-radius: 24px;
+    box-shadow: 0 16px 42px rgba(66, 48, 34, 0.06);
+  }
+
+  .montecchio-guide :global(.content-stack > .card h2) {
+    max-width: 22ch;
+    font-size: clamp(1.75rem, 3.1vw, 2.65rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .montecchio-guide :global(.content-stack > .card p),
+  .montecchio-guide :global(.content-stack > .card li) {
+    max-width: 72ch;
+    line-height: 1.68;
+  }
+
+  /* The first photograph becomes the large opening image. */
+  .montecchio-guide :global(.content-stack > .card:first-child) {
+    overflow: hidden;
+    padding: 0 0 clamp(26px, 3vw, 38px);
+    background: linear-gradient(180deg, #fffdf9, rgba(247, 241, 232, 0.72));
+  }
+
+  .montecchio-guide :global(.content-stack > .card:first-child > picture) {
+    display: block;
+    width: 100%;
+  }
+
+  .montecchio-guide :global(.content-stack > .card:first-child .section-image) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center 48%;
+  }
+
+  .montecchio-guide :global(.content-stack > .card:first-child > :not(picture)) {
+    margin-right: clamp(24px, 4vw, 48px);
+    margin-left: clamp(24px, 4vw, 48px);
+  }
+
+  .montecchio-guide :global(.content-stack > .card:first-child .section-caption) {
+    margin-top: 18px;
+  }
+
+  /* Two photographic stories alternate media and copy on larger screens. */
+  .montecchio-guide :global(#architettura),
+  .montecchio-guide :global(#architecture),
+  .montecchio-guide :global(#architektur),
+  .montecchio-guide :global(#visita),
+  .montecchio-guide :global(#visiting),
+  .montecchio-guide :global(#besichtigung) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+    grid-template-areas:
+      "media title"
+      "media body"
+      "credit links";
+    gap: 12px clamp(28px, 4vw, 52px);
+    align-items: start;
+  }
+
+  .montecchio-guide :global(#visita),
+  .montecchio-guide :global(#visiting),
+  .montecchio-guide :global(#besichtigung) {
+    grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.08fr);
+    grid-template-areas:
+      "title media"
+      "body media"
+      "links credit";
+  }
+
+  .montecchio-guide :global(#architettura > picture),
+  .montecchio-guide :global(#architecture > picture),
+  .montecchio-guide :global(#architektur > picture),
+  .montecchio-guide :global(#visita > picture),
+  .montecchio-guide :global(#visiting > picture),
+  .montecchio-guide :global(#besichtigung > picture) {
+    grid-area: media;
+    align-self: stretch;
+    min-height: 100%;
+  }
+
+  .montecchio-guide :global(#architettura > h2),
+  .montecchio-guide :global(#architecture > h2),
+  .montecchio-guide :global(#architektur > h2),
+  .montecchio-guide :global(#visita > h2),
+  .montecchio-guide :global(#visiting > h2),
+  .montecchio-guide :global(#besichtigung > h2) {
+    grid-area: title;
+  }
+
+  .montecchio-guide :global(#architettura > p:not(.section-caption)),
+  .montecchio-guide :global(#architecture > p:not(.section-caption)),
+  .montecchio-guide :global(#architektur > p:not(.section-caption)),
+  .montecchio-guide :global(#visita > .section-html),
+  .montecchio-guide :global(#visiting > .section-html),
+  .montecchio-guide :global(#besichtigung > .section-html) {
+    grid-area: body;
+  }
+
+  .montecchio-guide :global(#architettura > .inline-links),
+  .montecchio-guide :global(#architecture > .inline-links),
+  .montecchio-guide :global(#architektur > .inline-links),
+  .montecchio-guide :global(#visita > .inline-links),
+  .montecchio-guide :global(#visiting > .inline-links),
+  .montecchio-guide :global(#besichtigung > .inline-links) {
+    grid-area: links;
+  }
+
+  .montecchio-guide :global(#architettura .section-image),
+  .montecchio-guide :global(#architecture .section-image),
+  .montecchio-guide :global(#architektur .section-image),
+  .montecchio-guide :global(#visita .section-image),
+  .montecchio-guide :global(#visiting .section-image),
+  .montecchio-guide :global(#besichtigung .section-image) {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    object-fit: cover;
+  }
+
+  .montecchio-guide :global(#architettura .section-caption),
+  .montecchio-guide :global(#architecture .section-caption),
+  .montecchio-guide :global(#architektur .section-caption),
+  .montecchio-guide :global(#visita .section-caption),
+  .montecchio-guide :global(#visiting .section-caption),
+  .montecchio-guide :global(#besichtigung .section-caption) {
+    grid-area: credit;
+    align-self: end;
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .montecchio-guide :global(.card--callout) {
+    border-color: rgba(166, 83, 50, 0.22);
+    background: linear-gradient(135deg, rgba(166, 83, 50, 0.09), rgba(247, 241, 232, 0.78));
+  }
+
+  .montecchio-guide :global(.inline-links) {
+    gap: 9px;
+    margin-top: 8px;
+  }
+
+  .montecchio-guide :global(.inline-pill) {
+    min-height: 42px;
+    padding: 9px 14px;
+  }
+
+  @media (max-width: 820px) {
+    .montecchio-guide :global(#architettura),
+    .montecchio-guide :global(#architecture),
+    .montecchio-guide :global(#architektur),
+    .montecchio-guide :global(#visita),
+    .montecchio-guide :global(#visiting),
+    .montecchio-guide :global(#besichtigung) {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "media"
+        "credit"
+        "title"
+        "body"
+        "links";
+      gap: 14px;
+    }
+
+    .montecchio-guide :global(#architettura > picture),
+    .montecchio-guide :global(#architecture > picture),
+    .montecchio-guide :global(#architektur > picture),
+    .montecchio-guide :global(#visita > picture),
+    .montecchio-guide :global(#visiting > picture),
+    .montecchio-guide :global(#besichtigung > picture) {
+      order: -2;
+      min-height: 0;
+    }
+
+    .montecchio-guide :global(#architettura > .section-caption),
+    .montecchio-guide :global(#architecture > .section-caption),
+    .montecchio-guide :global(#architektur > .section-caption),
+    .montecchio-guide :global(#visita > .section-caption),
+    .montecchio-guide :global(#visiting > .section-caption),
+    .montecchio-guide :global(#besichtigung > .section-caption) {
+      order: -1;
+    }
+
+    .montecchio-guide :global(#architettura .section-image),
+    .montecchio-guide :global(#architecture .section-image),
+    .montecchio-guide :global(#architektur .section-image),
+    .montecchio-guide :global(#visita .section-image),
+    .montecchio-guide :global(#visiting .section-image),
+    .montecchio-guide :global(#besichtigung .section-image) {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .montecchio-guide :global(.page-hero-inner),
+    .montecchio-guide :global(.content-stack) {
+      width: min(100% - 24px, 1160px);
+    }
+
+    .montecchio-guide :global(.page-hero h1) {
+      font-size: clamp(2.05rem, 10.7vw, 2.75rem);
+      line-height: 1.02;
+    }
+
+    .montecchio-guide :global(.content-stack) {
+      gap: 16px;
+    }
+
+    .montecchio-guide :global(.content-stack > .card) {
+      padding: 20px;
+      border-radius: 18px;
+    }
+
+    .montecchio-guide :global(.content-stack > .card:first-child) {
+      padding: 0 0 24px;
+    }
+
+    .montecchio-guide :global(.content-stack > .card:first-child .section-image) {
+      aspect-ratio: 4 / 3;
+    }
+
+    .montecchio-guide :global(.content-stack > .card:first-child > :not(picture)) {
+      margin-right: 20px;
+      margin-left: 20px;
+    }
+
+    .montecchio-guide :global(.content-stack > .card h2) {
+      font-size: clamp(1.62rem, 8vw, 2.05rem);
+    }
+  }
+
   /* Only these guides load this rule; accommodate a scrollbar at 320px. */
   @media (max-width: 340px) {
     :global(body) { min-width: 0; }

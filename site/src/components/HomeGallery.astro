@@ -1,0 +1,12 @@
+---
+interface Props { lang:'it'|'en'|'de' }
+const {lang}=Astro.props;
+const t={it:{eyebrow:'Dentro Perla Toscana',title:'Spazi da vivere, piccoli dettagli da ricordare.',text:'Tre camere, il soggiorno con cucina e gli ambienti della casa. Scopri dove trascorrerai il tuo soggiorno.',all:'Guarda tutte le fotografie',link:'/it/galleria/',rooms:['La camera King','La camera Queen','La camera con letti singoli','Il soggiorno e la cucina','Il bagno']},en:{eyebrow:'Inside Perla Toscana',title:'Spaces to enjoy. Details to remember.',text:'Three bedrooms, the living room with kitchen and the spaces of the house. Discover where you will be staying.',all:'View all photographs',link:'/en/gallery/',rooms:['The King bedroom','The Queen bedroom','The twin bedroom','Living room and kitchen','The bathroom']},de:{eyebrow:'Einblicke in Perla Toscana',title:'Räume zum Wohlfühlen. Details zum Erinnern.',text:'Drei Schlafzimmer, der Wohnbereich mit Küche und die Räume des Hauses. Entdecken Sie Ihre Unterkunft.',all:'Alle Fotos ansehen (Englisch)',link:'/en/gallery/',rooms:['Das King-Schlafzimmer','Das Queen-Schlafzimmer','Das Zweibettzimmer','Wohnbereich und Küche','Das Badezimmer']}}[lang];
+const photos=['perla-toscana-camera-queen-size-poltrona.jpg','perla-toscana-camera-king-size-vista-frontale.jpg','perla-toscana-camera-due-letti-singoli.jpg','perla-toscana-soggiorno-cucina-figline-valdarno.jpg','perla-toscana-bagno-specchio-luminoso.jpg'];
+---
+<section class="section elegante-gallery" id="ambienti" aria-labelledby="ambienti-title">
+ <div class="container">
+  <div class="elegante-section-heading"><div><p class="eyebrow">{t.eyebrow}</p><h2 id="ambienti-title">{t.title}</h2></div><div><p>{t.text}</p><a class="elegante-text-link" href={t.link} lang={lang==='de'?'en':lang}>{t.all} ↗</a></div></div>
+  <div class="elegante-gallery-grid">{photos.map((photo,i)=><a class="elegante-gallery-item" href={t.link} aria-label={`${t.rooms[i]} – ${t.all}`}><figure><img src={`/images/perla-toscana/${photo}`} alt={t.rooms[i]} width={i===3?1024:1600} height={i===3?683:1067} loading="lazy" decoding="async"/><figcaption><span>0{i+1}</span> {t.rooms[i]}<span aria-hidden="true">↗</span></figcaption></figure></a>)}</div>
+ </div>
+</section>

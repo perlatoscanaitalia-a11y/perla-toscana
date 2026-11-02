@@ -50,7 +50,7 @@ const alternatePaths = guideArchivePaths;
     <div class="guide-grid">
       {guides.map((guide) => (
         <article class="card guide-card">
-          <img src={guide.socialImage} alt={guide.socialImageAlt ?? guide.h1} width={guide.socialImageWidth} height={guide.socialImageHeight} loading="lazy" decoding="async" />
+          <img src={guide.slug === 'autumnia-figline-valdarno-2026' ? '/images/places/autumnia-figline-piazza-ficino-card.webp' : guide.socialImage} alt={guide.socialImageAlt ?? guide.h1} width={guide.socialImageWidth} height={guide.socialImageHeight} loading="lazy" decoding="async" />
           <div class="guide-card__body">
             <p class="eyebrow">Reiseführer</p>
             <h2>{guide.h1}</h2>
@@ -67,4 +67,8 @@ const alternatePaths = guideArchivePaths;
   .itinerary-block{display:grid;gap:20px;padding:clamp(22px,4vw,36px);border-radius:var(--radius);background:var(--color-sand)}.itinerary-block>div:first-child{display:grid;gap:10px}.itinerary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.itinerary-card{padding:0;overflow:hidden}.itinerary-card img{width:100%;aspect-ratio:16/10;object-fit:cover}.itinerary-card>div{display:grid;gap:12px;padding:20px}.itinerary-card h3{font-size:1.25rem}.itinerary-card .button{width:fit-content}.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide-card{padding:0;overflow:hidden}.guide-card img{width:100%;aspect-ratio:16/10;object-fit:cover}.guide-card__body{display:grid;gap:14px;padding:clamp(20px,4vw,34px)}.guide-card__body .button{width:fit-content}.event-date{font-size:.86rem;font-weight:700;color:var(--color-olive)}
   @media(max-width:900px){.itinerary-grid{grid-template-columns:1fr}}
   @media(max-width:760px){.guide-grid{grid-template-columns:1fr}.guide-card__body .button,.itinerary-card .button{width:100%;text-align:center}}
+  .guide-grid,.itinerary-grid{align-items:start}
+  .guide-card,.itinerary-card{align-self:start;height:auto}
+  .guide-card__body,.itinerary-card>div{padding-bottom:28px}
+  .guide-card__body .button,.itinerary-card .button{margin-top:6px}
 </style>

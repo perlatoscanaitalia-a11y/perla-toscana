@@ -421,7 +421,9 @@ const it: PageContent[] = [
         title: 'Accesso finale alla casa',
         image: {
           src: '/images/generated/perla-toscana-paesaggio-valdarno.jpg',
-          alt: 'Vista della casa e dell’accesso finale a Perla Toscana in Via Aretina 108, Figline Valdarno'
+          alt: 'Vista della casa e dell’accesso finale a Perla Toscana in Via Aretina 108, Figline Valdarno',
+          width: 1690,
+          height: 931
         },
         caption: 'Foto di riferimento per riconoscere l’accesso finale a Perla Toscana.',
         body: '<p>Per evitare errori del navigatore, segui il <strong>punto di accesso corretto</strong>: <a href="https://maps.app.goo.gl/foLgZVfujAXU5FkS8" target="_blank" rel="noopener noreferrer">https://maps.app.goo.gl/foLgZVfujAXU5FkS8</a></p><p>Quando arrivi a questo punto, gira a destra e prendi la <strong>strada sterrata</strong> situata a destra del cancello. Prosegui per circa <strong>200 metri</strong> fino alla fine della strada. Il <strong>parcheggio privato gratuito</strong> si trova direttamente davanti alla casa.</p>',
@@ -1491,7 +1493,9 @@ const en: PageContent[] = [
         title: 'Final access to the house',
         image: {
           src: '/images/generated/perla-toscana-paesaggio-valdarno.jpg',
-          alt: 'View of the house and final access to Perla Toscana in Via Aretina 108, Figline Valdarno'
+          alt: 'View of the house and final access to Perla Toscana in Via Aretina 108, Figline Valdarno',
+          width: 1690,
+          height: 931
         },
         caption: 'Reference photo to help you recognize the final access to Perla Toscana.',
         body: '<p>To avoid navigation errors, please follow the <strong>correct access point</strong>: <a href="https://maps.app.goo.gl/foLgZVfujAXU5FkS8" target="_blank" rel="noopener noreferrer">https://maps.app.goo.gl/foLgZVfujAXU5FkS8</a></p><p>When you reach this point, turn right and take the <strong>unpaved road</strong> located to the right of the gate. Continue for about <strong>200 meters</strong> until the end of the road. <strong>Free private parking</strong> is available directly in front of the house.</p>',

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/Hero.astro';
+import Hero from '../../components/HomeHero.astro';
+import HomeGallery from '../../components/HomeGallery.astro';
 import FeatureGrid from '../../components/FeatureGrid.astro';
 import FAQBlock from '../../components/FAQBlock.astro';
 import BookingCTA from '../../components/BookingCTA.astro';
@@ -74,6 +75,7 @@ const schema = {
       { src: '/images/perla-toscana/perla-toscana-hero-bagno-elegante-17.jpg', alt: 'Modernes Bad im Ferienhaus Perla Toscana', width: 1800, height: 1200 }
     ]}
   />
+  <HomeGallery lang="de" />
 
   <section class="section section--sand" aria-labelledby="was-ist-perla">
     <div class="container content-stack">

@@ -1,49 +1,68 @@
 ---
-import { getWhatsAppLinks } from '../data/siteConfig';
 import WhatsAppIcon from './WhatsAppIcon.astro';
+import { getWhatsAppLinks } from '../data/siteConfig';
 interface Props { lang: 'it' | 'en' | 'de' }
 const { lang } = Astro.props;
-const label = { it: 'Scrivi a Perla Toscana su WhatsApp', en: 'Message Perla Toscana on WhatsApp', de: 'Perla Toscana über WhatsApp schreiben' }[lang];
+const label = {
+  it: 'Scrivi a Perla Toscana su WhatsApp (si apre in una nuova scheda)',
+  en: 'Message Perla Toscana on WhatsApp (opens in a new tab)',
+  de: 'Perla Toscana über WhatsApp schreiben (öffnet einen neuen Tab)'
+}[lang];
 ---
-<a class="floating-whatsapp" data-floating-whatsapp href={getWhatsAppLinks(lang).desktop} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+<a class="floating-whatsapp" data-floating-whatsapp href={getWhatsAppLinks(lang).mobile} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} data-track="whatsapp_click">
   <WhatsAppIcon />
 </a>
-<script>
-  const button = document.querySelector<HTMLElement>('[data-floating-whatsapp]');
-  const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
-  if (button && banner) {
-    const update = () => {
-      const height = banner.hidden ? 0 : Math.max(0, window.innerHeight - banner.getBoundingClientRect().top);
-      button.style.setProperty('--cookie-offset', height + 'px');
+<script is:inline>
+  const widget = document.querySelector('[data-floating-whatsapp]');
+  if (widget) {
+    let frame = 0;
+    const gap = 12;
+    const overlaps = (a, b) => a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap;
+    const place = () => {
+      frame = 0;
+      const box = widget.getBoundingClientRect();
+      const style = getComputedStyle(widget);
+      const base = Math.max(parseFloat(style.getPropertyValue('--wa-base-bottom')) || 20, parseFloat(style.getPropertyValue('--wa-safe-bottom')) || 0);
+      const cookie = document.querySelector('[data-cookie-banner]:not([hidden])');
+      const header = document.querySelector('header.site-header')?.getBoundingClientRect();
+      const topLimit = Math.max(12, header && header.top <= 0 ? header.bottom + gap : 12);
+      const blockers = [...document.querySelectorAll('a,button,summary,input,select,textarea,[role="button"]')]
+        .filter(el => el !== widget && !widget.contains(el) && !el.closest('[data-cookie-banner]') && (!el.closest('details:not([open])') || Boolean(el.closest('summary'))) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden')
+        .map(el => el.getBoundingClientRect())
+        .filter(r => r.width && r.height && r.bottom > topLimit && r.top < innerHeight && r.left < box.right + gap && r.right > box.left - gap);
+      if (cookie?.getClientRects().length) blockers.push(cookie.getBoundingClientRect());
+      let bottom = base;
+      // Lift within the right-hand column instead of covering consent or booking controls.
+      for (let tries = 0; tries <= blockers.length; tries++) {
+        const candidate = {left:box.left,right:box.right,top:innerHeight-bottom-box.height,bottom:innerHeight-bottom};
+        const collisions = blockers.filter(r => overlaps(candidate,r));
+        if (!collisions.length || candidate.top < topLimit) break;
+        bottom = Math.max(...collisions.map(r => innerHeight-r.top+gap), bottom);
+      }
+      const maximum = Math.max(base, innerHeight-topLimit-box.height);
+      widget.style.bottom = `${Math.min(bottom,maximum)}px`;
+      widget.dataset.waPositioned = "true";
     };
-    new ResizeObserver(update).observe(banner);
-    new MutationObserver(update).observe(banner, { attributes: true, attributeFilter: ['hidden'] });
-    window.addEventListener('resize', update, { passive: true });
-    update();
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(place); };
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',schedule);
+    window.visualViewport?.addEventListener('resize',schedule);
+    const banner = document.querySelector('[data-cookie-banner]');
+    if (banner) new MutationObserver(schedule).observe(banner,{attributes:true,attributeFilter:['hidden','class','style']});
+    const sizes = new ResizeObserver(schedule);
+    sizes.observe(document.body);
+    if (banner) sizes.observe(banner);
+    document.addEventListener('toggle',schedule,true);
+    document.addEventListener('load',schedule,true);
+    document.fonts.ready.then(schedule);
+    schedule();
   }
 </script>
 <style>
-  .floating-whatsapp {
-    position: fixed;
-    right: max(20px, env(safe-area-inset-right));
-    bottom: calc(var(--cookie-offset, 0px) + 20px + env(safe-area-inset-bottom, 0px));
-    z-index: 29;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-    border: 2px solid var(--color-warm-white, #fff);
-    border-radius: 50%;
-    background: #128c4a;
-    color: #fff;
-    box-shadow: 0 6px 22px rgba(47, 42, 36, .24);
-    text-decoration: none;
-  }
-  .floating-whatsapp:hover { background: #096b37; }
-  .floating-whatsapp:focus-visible { outline: 3px solid var(--color-espresso, #2f2a24); outline-offset: 4px; }
-  .floating-whatsapp :global(svg) { width: 30px; height: 30px; }
-  @media (max-width: 600px) {
-    .floating-whatsapp { right: max(14px, env(safe-area-inset-right)); bottom: calc(var(--cookie-offset, 0px) + 14px + env(safe-area-inset-bottom, 0px)); }
-  }
+  .floating-whatsapp { --wa-base-bottom:20px; --wa-safe-bottom:env(safe-area-inset-bottom,0px); position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:58px;height:58px;display:grid;place-items:center;z-index:25;background:#128c4a;color:white;border:2px solid #fffdf8;border-radius:50%;box-shadow:0 6px 22px #203c2a35;text-decoration:none;isolation:isolate; }
+  .floating-whatsapp :global(svg.whatsapp-icon){width:38px;height:38px;display:block;fill:currentColor;}
+  .floating-whatsapp:hover {background:#076c36;}
+  .floating-whatsapp:focus-visible {outline:3px solid #293c2b;outline-offset:4px;box-shadow:0 0 0 7px #fffdf8;}
+  @media(max-width:820px){.floating-whatsapp{right:max(16px,env(safe-area-inset-right));width:54px;height:54px;--wa-base-bottom:16px;bottom:max(16px,env(safe-area-inset-bottom));}.floating-whatsapp :global(svg.whatsapp-icon){width:36px;height:36px;}}
+  @media print{.floating-whatsapp{display:none;}}
 </style>

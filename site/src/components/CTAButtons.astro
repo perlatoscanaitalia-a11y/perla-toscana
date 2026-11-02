@@ -1,5 +1,6 @@
 ---
-import { getAvaiBookUrl, getWhatsAppLinks, siteConfig } from '../data/siteConfig';
+import { getBookingUrl, getWhatsAppLinks, siteConfig } from '../data/siteConfig';
+import StartingPrice from './StartingPrice.astro';
 import PhoneIcon from './PhoneIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 
@@ -11,30 +12,29 @@ interface Props {
 
 const { lang, bookingPage = false } = Astro.props;
 const whatsappLinks = getWhatsAppLinks(lang);
-const bookingHref = lang === 'it' ? '/it/prenota/' : lang === 'de' ? getAvaiBookUrl(lang) : '/en/book/';
+const bookingHref = getBookingUrl(lang);
 const labels = {
   it: {
-    availability: bookingPage ? 'Verifica disponibilità online' : 'Verifica disponibilità',
+    availability: 'Prenota direttamente',
     whatsapp: 'WhatsApp',
     call: bookingPage ? 'Chiamaci prima di prenotare' : 'Chiama',
     fallback: 'Per camere, posti letto o arrivo, scrivici su WhatsApp o chiamaci direttamente al numero'
   },
   en: {
-    availability: bookingPage ? 'Check availability online' : 'Check availability',
+    availability: 'Book directly',
     whatsapp: 'WhatsApp',
     call: bookingPage ? 'Call us before booking' : 'Call us',
     fallback: 'For bedrooms, bed setup or arrival, message us on WhatsApp or call us directly at'
   },
   de: {
-    availability: bookingPage ? 'Verfügbarkeit online prüfen' : 'Verfügbarkeit prüfen',
+    availability: 'Direkt buchen',
     whatsapp: 'WhatsApp',
     call: bookingPage ? 'Vor der Buchung anrufen' : 'Anrufen',
     fallback: 'Bei Fragen zu Zimmern, Schlafplätzen oder Anreise schreiben Sie uns per WhatsApp oder rufen Sie uns an unter'
   }
 };
 const callHref = bookingPage ? siteConfig.placeholders.secondaryPhoneHref : siteConfig.placeholders.phoneHref;
-const linksDirectlyToBookingEngine = bookingPage || lang === 'de';
-const availabilityHref = linksDirectlyToBookingEngine ? getAvaiBookUrl(lang) : bookingHref;
+const availabilityHref = bookingHref;
 ---
 <div class="cta-button-group">
   <div class:list={['button-row', bookingPage && 'button-row--booking-page']}>
@@ -58,9 +58,12 @@ const availabilityHref = linksDirectlyToBookingEngine ? getAvaiBookUrl(lang) : b
       <WhatsAppIcon />
       {labels[lang].whatsapp}
     </a>
-    <a class="button button--primary" href={availabilityHref} target={linksDirectlyToBookingEngine ? '_blank' : undefined} rel={linksDirectlyToBookingEngine ? 'noopener noreferrer' : undefined} data-track="availability_click">
+    <div class="direct-booking-offer">
+      <StartingPrice lang={lang} />
+    <a class="button button--primary" href={availabilityHref} target="_blank" rel="noopener noreferrer" data-track="availability_click">
       {labels[lang].availability}
     </a>
+    </div>
     {!bookingPage && (
       <>
         <a class="button button--call button--call-desktop" href={callHref} data-track="phone_click" aria-label={lang === 'it' ? 'Chiama Perla Toscana' : 'Call Perla Toscana'}>
@@ -81,6 +84,13 @@ const availabilityHref = linksDirectlyToBookingEngine ? getAvaiBookUrl(lang) : b
 </div>
 
 <style>
+  .direct-booking-offer {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    max-width: 100%;
+  }
+
   .cta-button-group {
     display: grid;
     gap: 9px;

@@ -11,5 +11,5 @@ const { page } = Astro.props;
 const schema = [...guideSchema('en', page), faqSchema(page.faqs)].filter(Boolean);
 ---
 <BaseLayout lang="en" title={page.title} description={page.description} path={page.path} alternatePath={page.alternatePath} alternatePaths={page.alternatePaths} schema={schema} ogType="article" socialImage={page.socialImage} socialImageAlt={page.socialImageAlt} socialImageWidth={page.socialImageWidth} socialImageHeight={page.socialImageHeight}>
-  <PageContent lang="en" page={page} />
+  <PageContent lang="en" page={page} travelGuide />
 </BaseLayout>

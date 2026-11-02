@@ -20,6 +20,7 @@ Images used in the location attraction cards.
 - `san-gimignano.webp` - WebP conversion of "1 Aerial pano san gimignano (2)a.jpg" by Chensiyuan, Wikimedia Commons, CC BY-SA 4.0. Source: https://commons.wikimedia.org/wiki/File:1_Aerial_pano_san_gimignano_(2)a.jpg
 - `val-d-orcia.jpg` - Source image: "Continua - cypresses (no watermark).jpg" by Iaia quark, Wikimedia Commons, CC0 1.0 Universal Public Domain Dedication. Source: https://commons.wikimedia.org/wiki/File:Continua_-_cypresses_(no_watermark).jpg
 - `figline-piazza-marsilio-ficino.webp` - Adapted from "Figline, piazza marsilio ficino.JPG" by Sailko, Wikimedia Commons, CC BY-SA 3.0. Resized and converted to WebP by Perla Toscana. Source: https://commons.wikimedia.org/wiki/File:Figline,_piazza_marsilio_ficino.JPG — License: https://creativecommons.org/licenses/by-sa/3.0/
+- `autumnia-figline-piazza-ficino-card.webp` - Card-specific copy of `figline-piazza-marsilio-ficino.webp`, adapted from "Figline, piazza marsilio ficino.JPG" by Sailko, Wikimedia Commons, CC BY-SA 3.0. Used for the Autumnia archive cards with a cache-safe URL. Source: https://commons.wikimedia.org/wiki/File:Figline,_piazza_marsilio_ficino.JPG — License: https://creativecommons.org/licenses/by-sa/3.0/
 # Lago Trasimeno
 
 - `lago-trasimeno/lago-trasimeno-panorama.webp` (conversione WebP): “Castiglione del Lago, Lago Trasimeno.jpg”, Adbar, CC BY-SA 3.0, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Castiglione_del_Lago,_Lago_Trasimeno.jpg).

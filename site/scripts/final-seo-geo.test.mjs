@@ -13,19 +13,19 @@ async function htmlPages(dir = 'dist') {
   return pages;
 }
 
-test('all rendered AvaiBook links preserve the property and use the page language', async () => {
+test('booking buttons use localized WhatsApp requests and the retired engine is absent', async () => {
   const languages = new Set();
+  const words = { it: /disponibilità e prezzi/, en: /availability and prices/, de: /Verfügbarkeit und Preise/ };
   for (const path of await htmlPages()) {
-    const route = relative('dist', path).replaceAll('\\', '/');
-    const lang = route.startsWith('de/') ? 'de' : route.startsWith('en/') ? 'en' : 'it';
     const html = await readFile(path, 'utf8');
-    for (const match of html.matchAll(/href="([^"]*avaibook\.com[^"]*)"/g)) {
-      const url = new URL(match[1].replaceAll('&amp;', '&'));
-      assert.equal(url.origin, 'https://www.avaibook.com', route);
-      assert.equal(url.pathname, '/reservas/nueva_reserva.php', route);
-      assert.deepEqual([...url.searchParams.keys()].sort(), ['cod_alojamiento', 'lang'], route);
-      assert.equal(url.searchParams.get('cod_alojamiento'), '398986', route);
-      assert.equal(url.searchParams.get('lang'), lang, route);
+    assert.doesNotMatch(html, /avaibook|cod_alojamiento|nueva_reserva/i, path);
+    const lang = html.match(/<html[^>]*lang="(it|en|de)"/)?.[1];
+    for (const [, tag] of html.matchAll(/(<a\b[^>]*(?:data-track="availability_click"|class="header-book")[^>]*>)/g)) {
+      const href = tag.match(/href="([^"]+)"/)?.[1];
+      const url = new URL(href.replaceAll('&amp;', '&'));
+      assert.equal(url.origin, 'https://wa.me', path);
+      assert.equal(url.pathname, '/393270034324', path);
+      assert.match(url.searchParams.get('text'), words[lang], path);
       languages.add(lang);
     }
   }

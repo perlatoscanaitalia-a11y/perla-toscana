@@ -2,7 +2,6 @@ export const siteConfig = {
   name: 'Perla Toscana',
   siteUrl: 'https://perla-toscana.it',
   placeholders: {
-    avaiBookUrl: 'AVAI_BOOK_URL',
     whatsappUrl: 'WHATSAPP_URL',
     email: 'EMAIL_ADDRESS',
     phone: 'PHONE_NUMBER',

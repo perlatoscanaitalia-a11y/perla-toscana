@@ -1,4 +1,4 @@
-import { getAvaiBookUrl } from './siteConfig';
+import { getBookingUrl } from './siteConfig';
 
 export const nav = {
   it: [
@@ -12,7 +12,7 @@ export const nav = {
     { label: 'Guide', href: '/guide/' },
     { label: 'Ristoranti', href: '/it/dove-mangiare/' },
     { label: 'FAQ', href: '/it/regole-informazioni/' },
-    { label: 'Prenota', href: '/it/prenota/' }
+    { label: 'Prenota', href: getBookingUrl('it') }
   ],
   en: [
     { label: 'Home', href: '/en/' },
@@ -25,7 +25,7 @@ export const nav = {
     { label: 'Guides', href: '/en/guides/' },
     { label: 'Where to Eat', href: '/en/where-to-eat/' },
     { label: 'FAQ', href: '/en/house-rules-info/' },
-    { label: 'Book', href: '/en/book/' }
+    { label: 'Book', href: getBookingUrl('en') }
   ],
   de: [
     { label: 'Startseite', href: '/de/' },
@@ -36,7 +36,7 @@ export const nav = {
     { label: 'Reisepläne', href: '/de/reisefuehrer/#reiseplaene-heading' },
     { label: 'Für wen?', href: '/de/#gaeste' },
     { label: 'FAQ', href: '/de/#faq' },
-    { label: 'Verfügbarkeit', href: getAvaiBookUrl('de') }
+    { label: 'Verfügbarkeit', href: getBookingUrl('de') }
   ]
 };
 

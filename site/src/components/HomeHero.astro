@@ -1,0 +1,116 @@
+---
+import CTAButtons from './CTAButtons.astro';
+import StartingPrice from './StartingPrice.astro';
+import {getBookingUrl} from '../data/siteConfig';
+
+interface Props {
+  lang: 'it' | 'en' | 'de';
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  audienceLine?: string;
+  ctaPrompt?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  slides?: {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+    position?: string;
+  }[];
+}
+
+const { lang, eyebrow, title, subtitle, audienceLine, ctaPrompt, imageSrc, imageAlt, slides = [] } = Astro.props;
+const hasSlideshow = slides.length > 0;
+
+const bookingHref = getBookingUrl(lang);
+const labels={it:{book:"Prenota direttamente",tag:"Il piacere di sentirsi a casa, in Toscana.",photos:"Esplora gli ambienti",detail:"Spazio per stare bene, tempo per la Toscana."},en:{book:"Book directly",tag:"The pleasure of feeling at home in Tuscany.",photos:"Explore the rooms",detail:"Room to relax. Time to discover Tuscany."},de:{book:"Direkt buchen",tag:"In der Toskana zu Hause sein.",photos:"Die Räume entdecken",detail:"Raum zum Entspannen. Zeit für die Toskana."}}[lang];
+---
+
+<section class="elegante-hero">
+ <div class="container elegante-hero-grid">
+  <div class="elegante-hero-copy">
+   <p class="eyebrow">{eyebrow}</p>
+   <h1>{title}</h1>
+   <p class="elegante-tagline">{labels.tag}</p>
+   <StartingPrice lang={lang} />
+   <div class="elegante-hero-actions"><a class="button button--primary" href={bookingHref} target="_blank" rel="noopener noreferrer" data-track="availability_click">{labels.book}<span aria-hidden="true">↗</span></a><a class="elegante-text-link" href="#ambienti">{labels.photos} <span aria-hidden="true">↓</span></a></div>
+   <div class="elegante-facts"><span><strong>3</strong> {lang==='it'?'camere':lang==='en'?'bedrooms':'Schlafzimmer'}</span><span><strong>8</strong> {lang==='it'?'ospiti':lang==='en'?'guests':'Gäste'}</span><span><strong>3</strong> {lang==='it'?'posti auto':lang==='en'?'parking spaces':'Parkplätze'}</span></div>
+  </div>
+  <div class="elegante-hero-photo">
+   <div class="hero-slideshow" data-hero-slideshow>
+    <div class="hero-slideshow__stage">{slides.map((slide,index)=><img class:list={['hero-slide',index===0&&'is-active']} src={slide.src} alt={slide.alt} width={slide.width} height={slide.height} style={`object-position:${slide.position??'center center'}`} fetchpriority={index===0?'high':'auto'} loading={index===0?'eager':'lazy'} decoding="async" aria-hidden={index===0?undefined:'true'} data-slide={index}/>)}</div>
+    <div class="hero-dots" role="tablist" aria-label={lang==='it'?'Fotografie della struttura':lang==='en'?'Property photographs':'Fotos der Unterkunft'}>{slides.map((slide,index)=><button type="button" role="tab" class:list={['hero-dot',index===0&&'is-active']} aria-selected={index===0?'true':'false'} aria-label={`${lang==='it'?'Mostra immagine':lang==='en'?'Show image':'Bild anzeigen'} ${index+1}`} data-dot={index}/>)}</div>
+   </div>
+   <p class="elegante-photo-caption">PERLA TOSCANA <span>Figline e Incisa Valdarno · Italia</span></p>
+  </div>
+ </div>
+ <div class="container elegante-intro"><p class="elegante-intro-title">{labels.detail}</p><div><p class="lead" set:html={subtitle}/>{audienceLine&&<p class="audience-line" set:html={audienceLine}/>} {ctaPrompt&&<p class="cta-prompt">{ctaPrompt}</p>}<div class="elegante-intro-contact"><CTAButtons lang={lang}/></div></div></div>
+</section>
+<script>
+  const setupHeroSlideshows = () => {
+    const roots = document.querySelectorAll('[data-hero-slideshow]');
+
+    roots.forEach((root) => {
+      const slides = Array.from(root.querySelectorAll('[data-slide]'));
+      const dots = Array.from(root.querySelectorAll('[data-dot]'));
+
+      if (slides.length < 2) return;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let activeIndex = 0;
+      let timer: number | undefined;
+
+      const setActive = (nextIndex: number) => {
+        activeIndex = (nextIndex + slides.length) % slides.length;
+
+        slides.forEach((slide, index) => {
+          const isActive = index === activeIndex;
+          slide.classList.toggle('is-active', isActive);
+          slide.toggleAttribute('aria-hidden', !isActive);
+        });
+
+        dots.forEach((dot, index) => {
+          const isActive = index === activeIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-selected', String(isActive));
+        });
+      };
+
+      const stop = () => {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = undefined;
+        }
+      };
+
+      const start = () => {
+        stop();
+        if (reduceMotion) return;
+        timer = window.setInterval(() => setActive(activeIndex + 1), 3800);
+      };
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          setActive(index);
+          start();
+        });
+      });
+
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      root.addEventListener('focusin', stop);
+      root.addEventListener('focusout', start);
+
+      setActive(0);
+      start();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupHeroSlideshows, { once: true });
+  } else {
+    setupHeroSlideshows();
+  }
+</script>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/elegante.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
@@ -48,7 +49,7 @@ const hideSalesCtas = [
     <GoogleAnalytics />
     <SeoHead title={title} description={description} path={path} lang={lang} alternatePath={alternatePath} alternatePaths={alternatePaths} schema={schema} noindex={noindex} ogType={ogType} socialImage={socialImage} socialImageAlt={socialImageAlt} socialImageWidth={socialImageWidth} socialImageHeight={socialImageHeight} />
   </head>
-  <body>
+  <body class="elegante">
     <a class="skip-link" href="#main-content">{lang === 'it' ? 'Vai al contenuto principale' : lang === 'de' ? 'Zum Hauptinhalt springen' : 'Skip to main content'}</a>
     <Header lang={lang} alternateHref={alternatePath} alternateHrefs={alternatePaths} showSalesCtas={!hideSalesCtas} />
     <main id="main-content">
