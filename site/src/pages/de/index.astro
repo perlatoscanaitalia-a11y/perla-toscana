@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/HomeHero.astro';
-import HomeGallery from '../../components/HomeGallery.astro';
+import Hero from '../../components/Hero.astro';
 import FeatureGrid from '../../components/FeatureGrid.astro';
 import FAQBlock from '../../components/FAQBlock.astro';
 import BookingCTA from '../../components/BookingCTA.astro';
+import CTAButtons from '../../components/CTAButtons.astro';
 import { lodgingSchema, schemaEntityIds } from '../../data/schema';
 import { siteConfig } from '../../data/siteConfig';
 
@@ -66,7 +66,7 @@ const schema = {
     title="Perla Toscana – Ferienhaus in der Toskana für bis zu 8 Personen"
     subtitle="<strong>Perla Toscana</strong> ist ein ganzes <strong>Ferienhaus in Figline e Incisa Valdarno, Toskana, Italien</strong>. Die Unterkunft bietet 3 Schlafzimmer für bis zu 8 Personen, kostenlosen Privatparkplatz, WLAN und Klimaanlage und steht Paaren, vierköpfigen Familien und Gruppen bis zu 8 Gästen zur Alleinnutzung zur Verfügung, die Florenz und das Chianti entdecken möchten."
     audienceLine="Eine praktische Unterkunft zwischen Florenz, Valdarno und Chianti – mit Platz, Küche und Parkplatz am Haus."
-    ctaPrompt="Verfügbarkeit direkt per WhatsApp oder Telefon anfragen."
+    ctaPrompt="Verfügbarkeit per WhatsApp mit Reisedaten und Gästezahl anfragen. Wir antworten mit Preis und Bedingungen."
     slides={[
       { src: '/images/perla-toscana/perla-toscana-hero-camera-principale-9.jpg', alt: 'Hauptschlafzimmer der Perla Toscana, Ferienhaus in der Toskana für 8 Personen', width: 1800, height: 1200 },
       { src: '/images/perla-toscana/perla-toscana-camera-due-letti-singoli.jpg', alt: 'Schlafzimmer mit zwei Einzelbetten im Ferienhaus Perla Toscana nahe Florenz', width: 1600, height: 1067 },
@@ -75,7 +75,6 @@ const schema = {
       { src: '/images/perla-toscana/perla-toscana-hero-bagno-elegante-17.jpg', alt: 'Modernes Bad im Ferienhaus Perla Toscana', width: 1800, height: 1200 }
     ]}
   />
-  <HomeGallery lang="de" />
 
   <section class="section section--sand" aria-labelledby="was-ist-perla">
     <div class="container content-stack">
@@ -84,7 +83,7 @@ const schema = {
         <h2 id="was-ist-perla">Was ist Perla Toscana?</h2>
         <p class="lead-small"><strong>Perla Toscana ist ein Ferienhaus beziehungsweise eine Ferienwohnung zur Alleinnutzung in Figline e Incisa Valdarno.</strong> Das Haus liegt in der Toskana außerhalb des Stadtzentrums von Florenz und ist ein geeigneter Ausgangspunkt für Florenz und das Chianti. Bis zu 8 Personen wohnen in 3 Schlafzimmern mit Küche, WLAN, Klimaanlage und kostenlosem Privatparkplatz.</p>
       </div>
-      <div id="ausstattung"><h2>Ausstattung des Ferienhauses</h2><FeatureGrid lang="de" /></div>
+      <div id="ausstattung"><h2>Ausstattung des Ferienhauses</h2><FeatureGrid lang="de" /><div class="spacer"><CTAButtons lang="de" /></div></div>
     </div>
   </section>
 

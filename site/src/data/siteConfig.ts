@@ -2,8 +2,8 @@ export const siteConfig = {
   name: 'Perla Toscana',
   siteUrl: 'https://perla-toscana.it',
   placeholders: {
-    whatsappUrl: 'https://wa.me/393270034324',
-    whatsappPhone: '+39\u00a0327\u00a0003\u00a04324',
+    whatsappUrl: 'https://wa.me/393248632353',
+    whatsappPhone: '+39\u00a0324\u00a0863\u00a02353',
     phone: '+39\u00a0324\u00a0863\u00a02353',
     phoneHref: 'tel:+393248632353',
     email: 'info@perla-toscana.it',
@@ -20,7 +20,7 @@ export const siteConfig = {
     facebookUrl: 'https://www.facebook.com/PerlaToscanaItalia',
     pinterestUrl: 'https://it.pinterest.com/perlatoscana',
     tiktokUrl: 'https://www.tiktok.com/@perlatoscana',
-    whatsappUrl: 'https://wa.me/393270034324'
+    whatsappUrl: 'https://wa.me/393248632353'
   },
   houseRules: {
     checkInTime: '16:00',
@@ -43,7 +43,7 @@ export function getBookingUrl(lang: 'it' | 'en' | 'de') {
     en: 'Hello, I would like to enquire about availability and prices for a stay at Perla Toscana. Arrival: __. Departure: __. Guests: __.',
     de: 'Guten Tag, ich möchte Verfügbarkeit und Preise für einen Aufenthalt in der Perla Toscana anfragen. Anreise: __. Abreise: __. Gäste: __.'
   };
-  return 'https://wa.me/393270034324?text=' + encodeURIComponent(messages[lang]);
+  return 'https://wa.me/393248632353?text=' + encodeURIComponent(messages[lang]);
 }
 
 export function getWhatsAppLinks(lang: 'it' | 'en' | 'de') {
@@ -56,8 +56,8 @@ export function getWhatsAppLinks(lang: 'it' | 'en' | 'de') {
   const encodedText = encodeURIComponent(text);
 
   return {
-    desktop: `https://wa.me/393270034324?text=${encodedText}`,
-    mobile: `https://wa.me/393270034324?text=${encodedText}`
+    desktop: `https://wa.me/393248632353?text=${encodedText}`,
+    mobile: `https://wa.me/393248632353?text=${encodedText}`
   };
 }
 

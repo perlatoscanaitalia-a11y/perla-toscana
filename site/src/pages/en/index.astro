@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/HomeHero.astro';
-import HomeGallery from '../../components/HomeGallery.astro';
+import Hero from '../../components/Hero.astro';
 import FeatureGrid from '../../components/FeatureGrid.astro';
 import BookingCTA from '../../components/BookingCTA.astro';
 import CTAButtons from '../../components/CTAButtons.astro';
@@ -19,7 +18,7 @@ const description = 'Entire holiday home in Tuscany near Florence for couples, f
     title="Entire holiday home near Florence with free private parking"
     subtitle="<strong>Perla Toscana</strong> is an entire holiday home in <strong>Figline e Incisa Valdarno, Tuscany</strong>, with <strong>3 bedrooms for up to 8 guests</strong>, a fully equipped kitchen, air conditioning in every bedroom and <strong>free private parking for 3 cars</strong>."
     audienceLine="A practical, quiet base in <strong>Valdarno</strong> for couples, families of four, groups of up to eight and business stays."
-    ctaPrompt="Check availability, then message us on WhatsApp or call us for a quick reply."
+    ctaPrompt="Ask about availability on WhatsApp with your dates and guest count. We reply with price and conditions."
     slides={[
       {
         src: '/images/perla-toscana/perla-toscana-hero-camera-principale-9.jpg',
@@ -72,7 +71,6 @@ const description = 'Entire holiday home in Tuscany near Florence for couples, f
       }
     ]}
   />
-  <HomeGallery lang="en" />
 
   <section class="section section--sand">
     <div class="container home-stack">

@@ -1,7 +1,5 @@
 ---
-import { getBookingUrl } from '../data/siteConfig';
-import StartingPrice from './StartingPrice.astro';
-import WhatsAppIcon from './WhatsAppIcon.astro';
+import CTAButtons from './CTAButtons.astro';
 interface Props {
   lang: 'it' | 'en' | 'de';
   headingLevel?: 'h1' | 'h2';
@@ -11,21 +9,15 @@ const Heading = headingLevel;
 const content = {
   it: {
     title: 'Prenota il tuo soggiorno in Toscana',
-    subtitle: 'Scopri Perla Toscana, la tua casa vacanze vicino Firenze, ideale per famiglie e gruppi fino a 8 persone.',
-    button: 'Richiedi disponibilità su WhatsApp',
-    phone: 'Preferisci chiamare?'
+    subtitle: 'Scopri Perla Toscana, la tua casa vacanze vicino Firenze, ideale per famiglie e gruppi fino a 8 persone.'
   },
   en: {
     title: 'Book your stay in Tuscany',
-    subtitle: 'Discover Perla Toscana, your holiday home near Florence, ideal for families and groups of up to 8 guests.',
-    button: 'Ask about availability on WhatsApp',
-    phone: 'Prefer to call?'
+    subtitle: 'Discover Perla Toscana, your holiday home near Florence, ideal for families and groups of up to 8 guests.'
   },
   de: {
     title: 'Buchen Sie Ihren Aufenthalt in der Toskana',
-    subtitle: 'Entdecken Sie Perla Toscana, Ihr Ferienhaus nahe Florenz, ideal für Familien und Gruppen mit bis zu 8 Personen.',
-    button: 'Verfügbarkeit per WhatsApp anfragen',
-    phone: 'Sie möchten lieber anrufen?'
+    subtitle: 'Entdecken Sie Perla Toscana, Ihr Ferienhaus nahe Florenz, ideal für Familien und Gruppen mit bis zu 8 Personen.'
   }
 };
 const copy = content[lang];
@@ -37,12 +29,8 @@ const copy = content[lang];
       <p>{copy.subtitle}</p>
     </div>
     <div class="booking-actions">
-      <StartingPrice lang={lang} />
-      <a class="button button--primary booking-request" href={getBookingUrl(lang)} target="_blank" rel="noopener noreferrer" data-track="availability_click">
-        <WhatsAppIcon />
-        <span>{copy.button}</span>
-      </a>
-      <p class="booking-call">{copy.phone} <a class="phone-nowrap" href="tel:+393248632353" data-track="phone_click">+39 324 863 2353</a></p>
+      <p class="booking-steps">{lang === 'it' ? 'Invia date di arrivo e partenza, numero di adulti e bambini ed esigenze sui letti. Ti rispondiamo con disponibilità, prezzo totale e condizioni; la richiesta WhatsApp non conferma la prenotazione.' : lang === 'de' ? 'Senden Sie Anreise, Abreise, Anzahl der Erwachsenen und Kinder sowie Wünsche zur Bettenaufteilung. Wir antworten mit Verfügbarkeit, Gesamtpreis und Bedingungen. Die WhatsApp-Anfrage bestätigt noch keine Buchung.' : 'Send arrival and departure dates, the number of adults and children, and your bed requirements. We reply with availability, total price and conditions. A WhatsApp enquiry does not confirm a booking.'}</p>
+      <CTAButtons lang={lang} />
     </div>
   </div>
 </section>
@@ -82,34 +70,8 @@ const copy = content[lang];
     text-align: center;
     min-width: 0;
   }
-  .booking-request {
-    background: #25D366;
-    color: #FFFFFF;
-    width: 100%;
-    white-space: normal;
-    line-height: 1.45;
-    text-align: center;
-  }
-  .booking-request:hover {
-    background: #1DA851;
-    color: #FFFFFF;
-  }
-  .booking-request :global(svg) {
-    flex: 0 0 auto;
-    width: 1.25em;
-    height: 1.25em;
-  }
-  .booking-call {
-    margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.6;
-  }
-  .booking-call a {
-    display: inline-block;
-    color: var(--color-terracotta-dark);
-    font-weight: 700;
-    text-underline-offset: 3px;
-  }
+  .booking-steps { margin: 0; line-height: 1.65; font-size: 1rem; }
+
   @media (max-width: 820px) {
     .booking-box { grid-template-columns: minmax(0, 1fr); }
     .booking-copy { text-align: center; }

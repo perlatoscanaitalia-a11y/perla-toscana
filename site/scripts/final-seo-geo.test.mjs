@@ -24,7 +24,7 @@ test('booking buttons use localized WhatsApp requests and the retired engine is 
       const href = tag.match(/href="([^"]+)"/)?.[1];
       const url = new URL(href.replaceAll('&amp;', '&'));
       assert.equal(url.origin, 'https://wa.me', path);
-      assert.equal(url.pathname, '/393270034324', path);
+      assert.equal(url.pathname, '/393248632353', path);
       assert.match(url.searchParams.get('text'), words[lang], path);
       languages.add(lang);
     }

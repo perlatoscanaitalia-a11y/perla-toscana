@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQBlock from '../../components/FAQBlock.astro';
 import CTAButtons from '../../components/CTAButtons.astro';
 import BookingCTA from '../../components/BookingCTA.astro';
-import { lodgingSchema, schemaEntityIds } from '../../data/schema';
+import { lodgingSchema, schemaEntityIds, faqSchema } from '../../data/schema';
 import { siteConfig } from '../../data/siteConfig';
 
 const path = '/it/casa-vacanze-vicino-firenze/';
-const title = 'Casa vacanze vicino Firenze nel Valdarno | Perla Toscana';
+const title = 'Casa vacanze vicino Firenze per 8 persone con parcheggio | Perla Toscana';
 const description = 'Casa vacanze a Figline Valdarno per famiglie e gruppi fino a 8 persone, con parcheggio privato: una base per visitare Firenze e la Toscana.';
 const h1 = 'Casa vacanze vicino Firenze: soggiorna nel Valdarno';
 const canonical = new URL(path, siteConfig.siteUrl).toString();
@@ -15,7 +16,31 @@ const socialImageAlt = 'Camera matrimoniale di Perla Toscana, casa vacanze a Fig
 const imageUrl = new URL(socialImage, siteConfig.siteUrl).toString();
 const rental = lodgingSchema('it', path);
 
+const faqs = [
+  {
+    "question": "Dove dormire vicino Firenze con parcheggio?",
+    "answer": "Perla Toscana si trova in Via Aretina 108 a Figline e Incisa Valdarno, fuori dal centro di Firenze. Offre parcheggio privato gratuito presso la casa per un massimo di 3 auto."
+  },
+  {
+    "question": "Dove dormire vicino Firenze in gruppo con 3 camere?",
+    "answer": "Perla Toscana è una casa intera con 3 camere, fino a 8 ospiti e 1 bagno. Dispone di cucina attrezzata, Wi-Fi e aria condizionata nelle camere. Indica quanti adulti e bambini viaggeranno e concorda la configurazione dei letti prima di confermare."
+  },
+  {
+    "question": "La casa è adatta alle famiglie in Toscana?",
+    "answer": "Le famiglie possono affittare la casa intera e usare cucina e soggiorno in autonomia. La capienza massima è di 8 ospiti. Per esigenze dei bambini o attrezzature specifiche chiedi conferma prima della prenotazione."
+  },
+  {
+    "question": "Come si raggiunge Firenze da Figline Valdarno?",
+    "answer": "Puoi utilizzare un treno regionale dalla stazione di Figline Valdarno, organizzando separatamente il trasferimento dalla casa alla stazione. In auto verifica parcheggi e accessi alla ZTL. Consulta gli orari ferroviari ufficiali per la data del viaggio."
+  },
+  {
+    "question": "Come richiedo disponibilità e prezzo?",
+    "answer": "Scrivi su WhatsApp al +39 324 863 2353 indicando arrivo, partenza, numero di adulti e bambini ed esigenze sui letti. Riceverai disponibilità, prezzo e condizioni; il messaggio di richiesta non conferma la prenotazione."
+  }
+];
+
 const schema = [
+  faqSchema(faqs),
   rental,
   {
     '@context': 'https://schema.org',
@@ -75,7 +100,7 @@ const schema = [
   <section class="section section--sand">
     <div class="container narrow">
       <p class="eyebrow">Una casa intera per il soggiorno</p>
-      <h2>Perché scegliere Perla Toscana come base vicino Firenze</h2>
+      <h2>Dove dormire vicino Firenze in gruppo: 3 camere e spazi condivisi</h2>
       <p>La casa accoglie <strong>fino a 8 persone</strong> ed è adatta a famiglie e piccoli gruppi che preferiscono condividere gli spazi senza rinunciare alla propria organizzazione. Dispone di <strong>tre camere</strong>, soggiorno con angolo cottura e divano letto, bagno, <strong>cucina attrezzata</strong>, Wi-Fi, aria condizionata nelle camere e parcheggio privato gratuito fino a tre auto.</p>
       <p>Rispetto a più camere separate, una casa vacanze permette di preparare la colazione o la cena, ritrovarsi in soggiorno e pianificare insieme le giornate. Puoi vedere nel dettaglio <a href="/it/appartamento/">gli spazi dell’appartamento</a> e consultare <a href="/it/camere-servizi/">camere e servizi</a> prima di verificare la disponibilità.</p>
     </div>
@@ -133,36 +158,7 @@ const schema = [
     <div class="container narrow">
       <p class="eyebrow">Domande pratiche</p>
       <h2>Domande frequenti sulla casa vacanze vicino Firenze</h2>
-      <div class="faq-list">
-        <article>
-          <h3>Dove dormire vicino Firenze con parcheggio?</h3>
-          <p>Perla Toscana si trova a Figline e Incisa Valdarno, fuori dal centro di Firenze, e offre parcheggio privato gratuito davanti alla casa fino a 3 auto.</p>
-        </article>
-        <article>
-          <h3>Perla Toscana può ospitare 8 persone?</h3>
-          <p>Sì. La casa può accogliere fino a 8 persone e dispone di tre camere, soggiorno con angolo cottura e diverse configurazioni di letto descritte nella pagina camere e servizi.</p>
-        </article>
-        <article>
-          <h3>Perla Toscana si trova nel centro di Firenze?</h3>
-          <p>No. Perla Toscana si trova in Via Aretina 108, a Figline e Incisa Valdarno, nel Valdarno. È proposta come base per visitare Firenze e altre destinazioni toscane.</p>
-        </article>
-        <article>
-          <h3>Si può visitare Firenze soggiornando a Figline Valdarno?</h3>
-          <p>Sì. Da Figline Valdarno è possibile organizzare una giornata a Firenze e rientrare poi nella casa, controllando in anticipo trasporti, ZTL e parcheggi in base al mezzo scelto.</p>
-        </article>
-        <article>
-          <h3>Come si raggiunge Firenze da Figline Valdarno?</h3>
-          <p>Si può viaggiare in auto, pianificando parcheggio e accessi alla ZTL, oppure usare un treno regionale dalla stazione di Figline Valdarno. Orari e condizioni vanno verificati per il giorno del viaggio sui canali ufficiali.</p>
-        </article>
-        <article>
-          <h3>Perla Toscana è adatta a famiglie e piccoli gruppi?</h3>
-          <p>Sì. Gli ospiti possono condividere soggiorno e cucina, preparare i pasti e utilizzare camere separate, Wi-Fi e aria condizionata. La capienza massima è di 8 persone.</p>
-        </article>
-        <article>
-          <h3>È disponibile il parcheggio?</h3>
-          <p>Sì. Il parcheggio privato gratuito si trova davanti alla casa e dispone di spazio fino a 3 auto.</p>
-        </article>
-      </div>
+      <FAQBlock items={faqs} />
     </div>
   </section>
 

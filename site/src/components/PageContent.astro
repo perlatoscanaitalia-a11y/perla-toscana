@@ -30,7 +30,7 @@ const initialsFor = (name: string) => name
   .join('');
 ---
 {isBookingPage ? (
-  <BookingPage lang={lang === 'de' ? 'en' : lang} />
+  <BookingPage lang={lang} faqs={page.faqs} />
 ) : (
 <div class:list={['page-content', travelGuide && 'travel-guide']}>
 <section class="section page-hero">

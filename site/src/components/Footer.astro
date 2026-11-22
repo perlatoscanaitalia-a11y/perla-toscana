@@ -39,7 +39,7 @@ const bookingHref = getBookingUrl(lang);
       <button class="footer-cookie-settings" type="button" data-cookie-settings>{lang === 'it' ? 'Gestisci cookie' : lang === 'de' ? 'Cookies verwalten' : 'Manage cookies'}</button>
       <h3 class="footer-guides-title">{lang === 'it' ? 'Guide locali' : lang === 'de' ? 'Reiseführer' : 'Local guides'}</h3>
       {guideLinks[lang].map((item) => <a href={item.href}>{item.label}</a>)}
-      {lang === 'de' ? <><a href="/it/">Italiano</a><a href="/en/">English</a></> : <a href={lang === 'it' ? '/en/' : '/it/'}>{lang === 'it' ? 'English' : 'Italiano'}</a>}
+      {(['it', 'en', 'de'] as const).filter(code => code !== lang).map(code => <a href={`/${code}/`} lang={code} hreflang={code}>{code === 'it' ? 'Italiano' : code === 'en' ? 'English' : 'Deutsch'}</a>)}
       <div class="footer-social">
         <SocialLinks lang={lang} />
       </div>

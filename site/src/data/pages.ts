@@ -960,14 +960,14 @@ const it: PageContent[] = [
     socialImageWidth: 1800,
     socialImageHeight: 1200,
     title: 'Verifica disponibilità Perla Toscana | Appartamento vicino Firenze',
-    description: 'Verifica la disponibilità di Perla Toscana: controlla le date, contatta via WhatsApp o chiama per informazioni sull’appartamento.',
+    description: 'Verifica la disponibilità di Perla Toscana: invia date e numero di ospiti su WhatsApp per ricevere prezzo e condizioni del soggiorno.',
     eyebrow: 'Disponibilità',
     h1: 'Verifica disponibilità per Perla Toscana',
     intro: 'Prima di prenotare, chiamaci o scrivici. Ti aiuteremo a verificare la disponibilità, conoscere la migliore tariffa disponibile e scegliere la configurazione dei letti più adatta. Possiamo anche rispondere alle tue domande sulla casa, sui servizi e sulla zona.',
     sections: [
       {
         title: 'Come funziona',
-        body: 'Puoi chiamarci o scriverci su WhatsApp per verificare disponibilità, prezzo e configurazione dei letti. Se preferisci procedere online, puoi utilizzare il nostro sistema di prenotazione sicuro.',
+        body: 'Puoi chiamarci o scriverci su WhatsApp per verificare disponibilità, prezzo e configurazione dei letti. Invia date di arrivo e partenza e numero di ospiti. Riceverai disponibilità, prezzo totale e condizioni prima di confermare.',
         links: [{ label: 'Come arrivare a Perla Toscana', href: '/it/come-arrivare/' }]
       },
       {
@@ -995,7 +995,7 @@ const it: PageContent[] = [
       }
     ],
     faqs: [
-      { question: 'Dove verifico disponibilità e condizioni?', answer: 'Puoi usare il pulsante di disponibilità e controllare le informazioni aggiornate al momento della richiesta.' },
+      { question: 'Dove verifico disponibilità e condizioni?', answer: 'Scrivi su WhatsApp al +39 324 863 2353 indicando arrivo, partenza, numero di adulti e bambini ed esigenze sui letti. Ti confermiamo disponibilità, prezzo e condizioni. Il messaggio non conferma la prenotazione.' },
       { question: 'Posso parlare con qualcuno prima di prenotare?', answer: 'Sì. Puoi usare WhatsApp o chiamare il numero principale indicato nel sito.' }
     ]
   },
@@ -1056,8 +1056,8 @@ const it: PageContent[] = [
       { question: 'Cosa si può visitare da Perla Toscana?', answer: 'Da Perla Toscana si possono visitare facilmente Firenze, il Chianti, The Mall Firenze, Greve in Chianti, Siena, San Gimignano e la Val d’Orcia. La posizione è comoda per organizzare gite giornaliere in Toscana.', links: [{ label: 'Cosa fare', href: '/it/cosa-fare/' }] },
       { question: 'Perla Toscana è vicina al Chianti?', answer: 'Sì, Perla Toscana è in una posizione comoda per visitare il Chianti. Per Greve, Panzano e le altre località del Chianti verifica il percorso in auto per ciascuna tappa.', links: [{ label: 'Cosa fare', href: '/it/cosa-fare/' }] },
       { question: 'Perla Toscana è comoda per visitare la Val d’Orcia?', answer: 'Sì, la Val d’Orcia è raggiungibile per una gita in giornata. Dista circa 110 km da Perla Toscana ed è raggiungibile in auto in circa 1 ora e 50 minuti, a seconda del traffico e del percorso.', links: [{ label: 'Cosa fare', href: '/it/cosa-fare/' }] },
-      { question: 'Come posso verificare disponibilità o prenotare?', answer: 'Gli ospiti possono controllare la disponibilità usando il pulsante “Verifica disponibilità”, chiamare +39 327 003 4324 oppure contattarci su WhatsApp per verificare disponibilità e condizioni. WhatsApp è il modo più semplice per ricevere informazioni rapide sul soggiorno.', links: [{ label: 'Verifica disponibilità', href: '/it/prenota/' }] },
-      { question: 'Qual è il numero WhatsApp di Perla Toscana?', answer: 'Il numero WhatsApp di Perla Toscana è +39 327 003 4324. Gli ospiti possono usarlo per richieste di disponibilità, informazioni sull’arrivo e domande sul soggiorno.' }
+      { question: 'Come posso verificare disponibilità o prenotare?', answer: 'Gli ospiti possono controllare la disponibilità inviando date e numero di ospiti su WhatsApp al +39 324 863 2353 per verificare disponibilità e condizioni. WhatsApp è il modo più semplice per ricevere informazioni rapide sul soggiorno.', links: [{ label: 'Verifica disponibilità', href: '/it/prenota/' }] },
+      { question: 'Qual è il numero WhatsApp di Perla Toscana?', answer: 'Il numero WhatsApp di Perla Toscana è +39 324 863 2353. Gli ospiti possono usarlo per richieste di disponibilità, informazioni sull’arrivo e domande sul soggiorno.' }
     ]
   },
   {
@@ -1873,14 +1873,14 @@ const en: PageContent[] = [
     socialImageWidth: 1800,
     socialImageHeight: 1200,
     title: 'Check availability for Perla Toscana | Apartment near Florence',
-    description: 'Check availability for Perla Toscana: review available dates, message on WhatsApp or call for apartment information.',
+    description: 'Check availability for Perla Toscana: send dates and guest count on WhatsApp to receive availability, price and conditions.',
     eyebrow: 'Availability',
     h1: 'Check availability for Perla Toscana',
     intro: 'Before booking, call us or send us a WhatsApp message. We can help you check availability, find the best available rate and choose the most suitable bed configuration. We can also answer your questions about the house, its services and the surrounding area.',
     sections: [
       {
         title: 'How it works',
-        body: 'You can call us or send us a WhatsApp message to check availability, price and bed configuration. If you prefer to proceed online, you can use our secure booking system.',
+        body: 'You can call us or send us a WhatsApp message to check availability, price and bed configuration. Send arrival and departure dates and your guest count. We reply with availability, total price and conditions before you confirm.',
         links: [{ label: 'How to reach Perla Toscana', href: '/en/how-to-reach/' }]
       },
       {
@@ -1908,7 +1908,7 @@ const en: PageContent[] = [
       }
     ],
     faqs: [
-      { question: 'Where can I check availability and conditions?', answer: 'Use the availability button and check the updated information when sending your request.' },
+      { question: 'Where can I check availability and conditions?', answer: 'Message +39 324 863 2353 on WhatsApp with arrival, departure, number of adults and children, and bed requirements. We reply with availability, price and conditions. Your enquiry does not confirm a booking.' },
       { question: 'Can I speak with someone before booking?', answer: 'Yes. You can use WhatsApp or call the main number shown on the website.' }
     ]
   },
@@ -1969,8 +1969,8 @@ const en: PageContent[] = [
       { question: 'What can I visit from Perla Toscana?', answer: 'From Perla Toscana, guests can easily visit Florence, Chianti, The Mall Firenze, Greve in Chianti, Siena, San Gimignano and the Val d’Orcia. The location is convenient for day trips in Tuscany.', links: [{ label: 'Things to do', href: '/en/what-to-do/' }] },
       { question: 'Is Perla Toscana close to Chianti?', answer: 'Yes, Perla Toscana is in a convenient position for visiting Chianti. Check the driving route separately for Greve, Panzano and each other Chianti destination.', links: [{ label: 'Things to do', href: '/en/what-to-do/' }] },
       { question: 'Is Perla Toscana convenient for visiting Val d’Orcia?', answer: 'Yes, Val d’Orcia can be visited as a day trip. It is about 110 km from Perla Toscana and can be reached by car in about 1 hour and 50 minutes, depending on traffic and route.', links: [{ label: 'Things to do', href: '/en/what-to-do/' }] },
-      { question: 'How can I check availability or book?', answer: 'Guests can check availability using the “Check availability” button, call +39 327 003 4324 or contact us directly on WhatsApp to confirm availability and conditions. WhatsApp is the easiest way to receive quick information about the stay.', links: [{ label: 'Check availability', href: '/en/book/' }] },
-      { question: 'What is Perla Toscana’s WhatsApp number?', answer: 'Perla Toscana’s WhatsApp number is +39 327 003 4324. Guests can use it for availability requests, arrival information and questions about the stay.' }
+      { question: 'How can I check availability or book?', answer: 'Guests can check availability by sending dates and guest count on WhatsApp to +39 324 863 2353 to confirm availability and conditions. WhatsApp is the easiest way to receive quick information about the stay.', links: [{ label: 'Check availability', href: '/en/book/' }] },
+      { question: 'What is Perla Toscana’s WhatsApp number?', answer: 'Perla Toscana’s WhatsApp number is +39 324 863 2353. Guests can use it for availability requests, arrival information and questions about the stay.' }
     ]
   },
   {

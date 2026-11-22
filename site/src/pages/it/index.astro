@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/HomeHero.astro';
-import HomeGallery from '../../components/HomeGallery.astro';
+import Hero from '../../components/Hero.astro';
 import FeatureGrid from '../../components/FeatureGrid.astro';
 import BookingCTA from '../../components/BookingCTA.astro';
 import CTAButtons from '../../components/CTAButtons.astro';
@@ -19,7 +18,7 @@ const description = 'Casa vacanza a Figline Valdarno con 3 camere, fino a 8 ospi
     title="Perla Toscana: casa vacanza a Figline Valdarno vicino Firenze"
     subtitle="<strong>Casa vacanza intera a Figline Valdarno</strong> con <strong>3 camere</strong>, <strong>fino a 8 ospiti</strong>, <strong>parcheggio privato gratuito</strong>, Wi-Fi e aria condizionata. Comoda per Firenze, Chianti e The Mall Firenze."
     audienceLine="Una base tranquilla e pratica nel <strong>Valdarno</strong> per coppie, famiglie di quattro persone, gruppi fino a otto ospiti e soggiorni di lavoro."
-    ctaPrompt="Verifica disponibilità, poi scrivici su WhatsApp o chiamaci per ricevere informazioni rapide."
+    ctaPrompt="Richiedi disponibilità su WhatsApp indicando date e numero di ospiti: ti rispondiamo con prezzo e condizioni."
     slides={[
       {
         src: '/images/perla-toscana/perla-toscana-hero-camera-principale-9.jpg',
@@ -72,7 +71,6 @@ const description = 'Casa vacanza a Figline Valdarno con 3 camere, fino a 8 ospi
       }
     ]}
   />
-  <HomeGallery lang="it" />
 
   <section class="section section--sand">
     <div class="container home-stack">

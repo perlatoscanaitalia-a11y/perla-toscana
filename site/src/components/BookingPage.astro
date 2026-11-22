@@ -1,7 +1,8 @@
 ---
 import BookingCTA from './BookingCTA.astro';
-interface Props { lang: 'it' | 'en' | 'de'; }
-const { lang } = Astro.props;
+import FAQBlock from './FAQBlock.astro';
+interface Props { lang: 'it' | 'en' | 'de'; faqs?: { question: string; answer: string }[]; }
+const { lang, faqs = [] } = Astro.props;
 const tax = {
   it: {
     title: 'Nessuna imposta di soggiorno attualmente prevista',
@@ -19,6 +20,7 @@ const tax = {
 ---
 <BookingCTA lang={lang} headingLevel="h1" />
 <div class="container booking-details">
+  {faqs.length > 0 && <section aria-labelledby="booking-faq"><h2 id="booking-faq">{lang === 'it' ? 'Domande sulla prenotazione' : lang === 'de' ? 'Fragen zur Buchung' : 'Booking questions'}</h2><FAQBlock items={faqs} /></section>}
   <aside class="tourist-tax-note" aria-labelledby="tourist-tax-title">
     <h2 id="tourist-tax-title">{tax[lang].title}</h2>
     <p>{tax[lang].text}</p>
