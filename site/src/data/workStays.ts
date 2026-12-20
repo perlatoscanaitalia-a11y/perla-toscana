@@ -7,25 +7,25 @@ export const workStayPaths = {
 export const workStayCopy = {
   "it": {
     "title": "Alloggio per lavoratori in trasferta nel Valdarno | Perla Toscana",
-    "description": "Casa intera per trasferte di lavoro a Figline Valdarno: 3 camere, fino a 8 ospiti, cucina, Wi-Fi e parcheggio gratuito per 3 auto. Richiedi un preventivo.",
+    "description": "Alloggio per 3 lavoratori in camere separate a Figline Valdarno; un quarto su divano letto, previo accordo. Cucina, Wi-Fi e 3 posti auto gratuiti.",
     "h1": "Alloggio per lavoratori in trasferta nel Valdarno",
     "label": "Soggiorni di lavoro",
-    "intro": "Perla Toscana è una casa vacanze a Figline e Incisa Valdarno, in provincia di Firenze, disponibile per singoli lavoratori, professionisti, tecnici, operai e piccoli team aziendali. L’intera casa può accogliere fino a 8 ospiti e offre 3 camere separate, 1 bagno, cucina attrezzata, Wi-Fi e parcheggio privato gratuito per 3 auto.",
+    "intro": "Perla Toscana è una casa vacanze a Figline e Incisa Valdarno, in provincia di Firenze, ideale per uno, due o tre lavoratori in trasferta: ciascuno può avere una camera ad uso esclusivo. Un quarto collega può utilizzare il divano letto nel soggiorno, previo accordo con l’azienda e se compatibile con le sue esigenze. La casa offre 1 bagno, cucina attrezzata, Wi-Fi e parcheggio privato gratuito per 3 auto.",
     "cta": "Richiedi un preventivo per la trasferta",
     "email": "Scrivici via e-mail",
     "call": "Chiamaci",
     "message": "Buongiorno, vorrei un preventivo per una trasferta di lavoro a Perla Toscana. Azienda (facoltativo): __. Arrivo: __. Partenza: __. Numero di ospiti: __. Letti richiesti: __. Veicoli: __.",
     "detailsTitle": "Una casa intera dopo la giornata di lavoro",
     "details": "Che tu viaggi da solo, in due o con i colleghi, puoi organizzare il soggiorno in base alle esigenze della trasferta. Le camere separate consentono di riposare, mentre cucina e soggiorno permettono di preparare i pasti e condividere gli spazi senza dover mangiare fuori ogni sera. Sono inclusi lenzuola e asciugamani; nelle camere trovi aria condizionata e Smart TV.",
-    "bedsTitle": "Camere e posti letto",
-    "beds": "La casa ha una camera matrimoniale King, una matrimoniale Queen, una camera con due letti singoli e un divano letto in soggiorno. La capienza massima di 8 ospiti non equivale a 8 letti singoli: indica il numero di persone e i letti separati necessari prima della conferma.",
+    "bedsTitle": "Tre camere a uso esclusivo e un quarto posto nel soggiorno",
+    "beds": "Per gruppi di lavoro proponiamo una camera King, una Queen e una camera con due letti singoli, ciascuna a uso esclusivo di un lavoratore. Un quarto ospite può dormire sul divano letto in soggiorno con angolo cottura, solo previo accordo: non è una quarta camera separata. La capienza turistica della casa resta di 8 ospiti; per le trasferte proponiamo invece 1–3 lavoratori in camere private, oppure 4 con il divano letto, se questa configurazione è accettabile per l’azienda.",
     "areaTitle": "Una base per lavorare tra Valdarno, Firenze e Arezzo",
     "area": "La struttura si trova in Via Aretina 108, 50063 Figline e Incisa Valdarno (FI), nel Valdarno. È una soluzione da valutare per trasferte a Figline, Incisa, Reggello, Rignano sull’Arno, San Giovanni Valdarno, Montevarchi e nelle zone produttive tra Firenze e Arezzo. Verifica il tragitto dal tuo luogo di lavoro prima di prenotare, in particolare negli orari di punta.",
     "map": "Apri la posizione su Google Maps",
     "quoteTitle": "Preventivi per aziende, tecnici e soggiorni di più giorni",
     "quote": "Per una trasferta di pochi giorni, una settimana o un soggiorno più lungo, contattaci indicando le date, il numero di ospiti, la configurazione dei letti e i veicoli. Disponibilità, prezzo e condizioni vengono concordati prima della prenotazione; se servono documenti amministrativi o esigenze particolari, comunicacelo nella richiesta.",
     "facts": [
-      "3 camere; fino a 8 ospiti",
+      "3 camere ad uso esclusivo; quarto ospite su divano letto previo accordo",
       "1 bagno con doccia idromassaggio",
       "Wi-Fi e cucina attrezzata",
       "Parcheggio privato gratuito per 3 auto"
@@ -37,8 +37,8 @@ export const workStayCopy = {
         "Sì, Perla Toscana è una casa intera disponibile anche per uno o due ospiti, secondo disponibilità e condizioni confermate."
       ],
       [
-        "Ci sono camere separate per colleghi?",
-        "Sì, ci sono tre camere: due matrimoniali e una con due letti singoli. In soggiorno è presente anche un divano letto. Comunica prima quanti letti separati servono."
+        "La casa è adatta a tre o quattro lavoratori in trasferta?",
+        "Sì, tre lavoratori possono disporre ciascuno di una camera separata. Un quarto può usare il divano letto nel soggiorno, previo accordo con l’azienda e solo se adatto alle sue esigenze: non si tratta di una quarta camera privata."
       ],
       [
         "C’è parcheggio per le auto aziendali?",
@@ -62,25 +62,25 @@ export const workStayCopy = {
   },
   "en": {
     "title": "Work accommodation in Valdarno near Florence | Perla Toscana",
-    "description": "Entire home for business trips in Figline Valdarno: 3 bedrooms, up to 8 guests, kitchen, Wi-Fi and free parking for 3 cars. Request a quote.",
+    "description": "Work accommodation in Figline Valdarno for 3 colleagues in private bedrooms; a fourth on the living-room sofa bed by agreement. Kitchen, Wi-Fi, free parking.",
     "h1": "Accommodation for workers and business trips in Valdarno",
     "label": "Work stays",
-    "intro": "Perla Toscana is an entire holiday home in Figline e Incisa Valdarno, in the province of Florence, available to solo business travellers, professionals, technicians, contractors and small company teams. It accommodates up to 8 guests and offers 3 separate bedrooms, 1 bathroom, an equipped kitchen, Wi-Fi and free private parking for 3 cars.",
+    "intro": "Perla Toscana is an entire holiday home in Figline e Incisa Valdarno, in the province of Florence, ideal for one, two or three workers on assignment, each with a private bedroom. A fourth colleague can use the sofa bed in the living area by prior agreement with the company, if suitable for its requirements. The home has one bathroom, an equipped kitchen, Wi-Fi and free private parking for 3 cars.",
     "cta": "Request a work-stay quote",
     "email": "Email us",
     "call": "Call us",
     "message": "Hello, I would like a quote for a work stay at Perla Toscana. Company (optional): __. Arrival: __. Departure: __. Guests: __. Separate beds needed: __. Vehicles: __.",
     "detailsTitle": "An entire home after a day at work",
     "details": "Whether you travel alone, as a pair or with colleagues, arrange your accommodation around the needs of your assignment. Separate bedrooms provide space to rest, while the kitchen and living area let you prepare meals and share time together. Bed linen and towels are included, and each bedroom has air conditioning and a Smart TV.",
-    "bedsTitle": "Bedrooms and sleeping arrangements",
-    "beds": "There is a king bedroom, a queen bedroom, a twin bedroom with two single beds and a sofa bed in the living area. A maximum capacity of eight guests does not mean eight separate beds. Please tell us the number of people and separate beds you need before confirming.",
+    "bedsTitle": "Three private bedrooms and a fourth sleeping place in the living room",
+    "beds": "For work stays, we offer a king bedroom, a queen bedroom and a twin bedroom with two single beds, each for the exclusive use of one worker. A fourth guest may use the sofa bed in the living area with kitchenette by prior agreement; it is not a fourth private bedroom. The tourist capacity remains eight guests, but for work stays we propose 1–3 workers in private bedrooms, or four with the sofa bed if acceptable to the company.",
     "areaTitle": "A base for work between Valdarno, Florence and Arezzo",
     "area": "The property is at Via Aretina 108, 50063 Figline e Incisa Valdarno (FI), in Tuscany’s Valdarno area. Consider it for assignments in Figline, Incisa, Reggello, Rignano sull’Arno, San Giovanni Valdarno, Montevarchi and business areas between Florence and Arezzo. Check your commute before booking, particularly at peak times.",
     "map": "Open location in Google Maps",
     "quoteTitle": "Quotes for companies, technicians and multi-day stays",
     "quote": "For a few days, a week or a longer assignment, contact us with your arrival and departure dates, number of guests, bed arrangements and vehicles. Availability, prices and conditions are agreed before booking. Please mention any administrative documentation or special needs in your enquiry.",
     "facts": [
-      "3 bedrooms; up to 8 guests",
+      "3 private bedrooms; fourth guest on sofa bed by agreement",
       "1 bathroom with hydromassage shower",
       "Wi-Fi and equipped kitchen",
       "Free private parking for 3 cars"
@@ -92,8 +92,8 @@ export const workStayCopy = {
         "Yes, the entire home can also be booked by one or two guests, subject to availability and confirmed conditions."
       ],
       [
-        "Are there separate bedrooms for colleagues?",
-        "Yes, there are three bedrooms: two doubles and one twin with two single beds. There is also a sofa bed in the living area. Tell us how many separate beds you need."
+        "Is the house suitable for three or four colleagues?",
+        "Yes, three workers can each have a separate bedroom. A fourth may use the living-room sofa bed by prior agreement with the company and if suitable for its requirements. It is not a fourth private bedroom."
       ],
       [
         "Is there parking for company cars?",
@@ -117,25 +117,25 @@ export const workStayCopy = {
   },
   "de": {
     "title": "Unterkunft für Monteure und Geschäftsreisen im Valdarno | Perla Toscana",
-    "description": "Ganzes Ferienhaus für berufliche Aufenthalte in Figline Valdarno: 3 Schlafzimmer, bis 8 Gäste, Küche, WLAN und Gratisparkplatz für 3 Autos.",
+    "description": "Unterkunft in Figline Valdarno für 3 Monteure in separaten Schlafzimmern; vierte Person auf Schlafsofa nach Absprache. Küche, WLAN, 3 Gratisparkplätze.",
     "h1": "Unterkunft für Monteure und Geschäftsreisende im Valdarno",
     "label": "Berufliche Aufenthalte",
-    "intro": "Perla Toscana ist ein Ferienhaus zur alleinigen Nutzung in Figline e Incisa Valdarno in der Provinz Florenz. Es eignet sich für allein reisende Berufstätige, Geschäftsreisende, Monteure, Techniker und kleine Firmenteams. Bis zu 8 Gäste finden Platz in einem Haus mit 3 separaten Schlafzimmern, 1 Bad, ausgestatteter Küche, WLAN und kostenlosem Privatparkplatz für 3 Autos.",
+    "intro": "Perla Toscana ist ein Ferienhaus zur alleinigen Nutzung in Figline e Incisa Valdarno in der Provinz Florenz, ideal für ein bis drei Berufstätige auf Montage oder Geschäftsreise. Jede Person kann ein eigenes Schlafzimmer nutzen. Eine vierte Person kann nach vorheriger Absprache mit der Firma auf dem Schlafsofa im Wohnbereich schlafen, sofern dies den Anforderungen entspricht. Das Haus bietet ein Bad, eine ausgestattete Küche, WLAN und kostenfreie Privatparkplätze für 3 Autos.",
     "cta": "Angebot für den Arbeitsaufenthalt anfragen",
     "email": "E-Mail schreiben",
     "call": "Anrufen",
     "message": "Guten Tag, ich möchte ein Angebot für einen beruflichen Aufenthalt bei Perla Toscana anfragen. Firma (optional): __. Anreise: __. Abreise: __. Gäste: __. Benötigte separate Betten: __. Fahrzeuge: __.",
     "detailsTitle": "Ein ganzes Haus nach dem Arbeitstag",
     "details": "Ob allein, zu zweit oder mit Kollegen: Organisieren Sie Ihren Aufenthalt passend zum Arbeitseinsatz. Separate Schlafzimmer bieten Rückzugsmöglichkeiten; in Küche und Wohnbereich können Sie gemeinsam essen und den Abend verbringen. Bettwäsche und Handtücher sind inbegriffen. Jedes Schlafzimmer verfügt über Klimaanlage und Smart-TV.",
-    "bedsTitle": "Schlafzimmer und Betten",
-    "beds": "Es gibt ein Schlafzimmer mit Kingsize-Bett, eines mit Queensize-Bett, ein Zweibettzimmer mit zwei Einzelbetten und ein Schlafsofa im Wohnbereich. Bis zu acht Gäste bedeuten nicht acht einzelne Betten. Teilen Sie uns vor der Buchung mit, wie viele separate Betten Sie benötigen.",
+    "bedsTitle": "Drei Schlafzimmer zur Alleinnutzung und ein zusätzlicher Schlafplatz im Wohnzimmer",
+    "beds": "Für berufliche Aufenthalte bieten wir ein Zimmer mit Kingsize-Bett, ein Zimmer mit Queensize-Bett und ein Zweibettzimmer mit zwei Einzelbetten zur jeweiligen Alleinnutzung durch eine Person. Eine vierte Person kann nach Absprache das Schlafsofa im Wohnbereich mit Küchenzeile nutzen; dies ist kein viertes separates Schlafzimmer. Die touristische Kapazität bleibt bei acht Gästen. Für Arbeitseinsätze empfehlen wir ein bis drei Personen mit eigenen Schlafzimmern oder vier mit Schlafsofa, wenn dies für die Firma geeignet ist.",
     "areaTitle": "Ausgangspunkt für Einsätze zwischen Valdarno, Florenz und Arezzo",
     "area": "Das Haus befindet sich in Via Aretina 108, 50063 Figline e Incisa Valdarno (FI), in der Toskana. Es kommt für Arbeitseinsätze in Figline, Incisa, Reggello, Rignano sull’Arno, San Giovanni Valdarno, Montevarchi sowie in Gewerbegebieten zwischen Florenz und Arezzo infrage. Prüfen Sie den Fahrweg zum Einsatzort vor der Buchung, besonders zu Stoßzeiten.",
     "map": "Standort in Google Maps öffnen",
     "quoteTitle": "Angebote für Firmen, Monteure und mehrtägige Aufenthalte",
     "quote": "Für wenige Tage, eine Woche oder einen längeren Einsatz senden Sie uns Ihre Reisedaten, Gästezahl, benötigte Betten und Fahrzeuge. Verfügbarkeit, Preis und Bedingungen werden vor der Buchung vereinbart. Teilen Sie uns mit, falls Sie bestimmte Unterlagen oder besondere Leistungen benötigen.",
     "facts": [
-      "3 Schlafzimmer; bis zu 8 Gäste",
+      "3 Schlafzimmer zur Alleinnutzung; vierte Person auf Schlafsofa nach Absprache",
       "1 Bad mit Hydromassage-Dusche",
       "WLAN und ausgestattete Küche",
       "Kostenloser Privatparkplatz für 3 Autos"
@@ -147,8 +147,8 @@ export const workStayCopy = {
         "Ja, das gesamte Haus ist auch für einen oder zwei Gäste verfügbar, vorbehaltlich bestätigter Verfügbarkeit und Bedingungen."
       ],
       [
-        "Gibt es separate Schlafzimmer für Kollegen?",
-        "Ja, es gibt zwei Doppelzimmer und ein Zweibettzimmer mit zwei Einzelbetten sowie ein Schlafsofa. Bitte nennen Sie die Anzahl benötigter separater Betten."
+        "Eignet sich das Haus für drei oder vier Kollegen?",
+        "Ja, drei Berufstätige können jeweils ein separates Schlafzimmer nutzen. Eine vierte Person kann nach vorheriger Absprache mit der Firma das Schlafsofa im Wohnbereich nutzen, sofern dies den Anforderungen entspricht. Es gibt kein viertes separates Schlafzimmer."
       ],
       [
         "Gibt es Parkplätze für Firmenwagen?",
