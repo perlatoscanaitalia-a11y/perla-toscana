@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQBlock from './FAQBlock.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { siteConfig } from '../data/siteConfig';
+import { workStayCopy, workStayPaths } from '../data/workStays';
+import { faqSchema, lodgingSchema, schemaEntityIds } from '../data/schema';
+
+interface Props { lang: 'it' | 'en' | 'de'; }
+const { lang } = Astro.props;
+const t = workStayCopy[lang];
+const path = workStayPaths[lang];
+const url = new URL(path, siteConfig.siteUrl).toString();
+const image = '/images/perla-toscana/perla-toscana-hero-camera-principale-9.jpg';
+const faqs = t.faqs.map(([question, answer]) => ({ question, answer }));
+const whatsapp = siteConfig.placeholders.whatsappUrl + '?text=' + encodeURIComponent(t.message);
+const email = siteConfig.placeholders.emailHref + '?subject=' + encodeURIComponent(t.cta) + '&body=' + encodeURIComponent(t.message);
+const schema = [
+  lodgingSchema(lang, path),
+  faqSchema(faqs),
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url, name: t.title, description: t.description, inLanguage: lang, about: { '@id': schemaEntityIds.vacationRental }, image: new URL(image, siteConfig.siteUrl).toString(), isPartOf: { '@type': 'WebSite', name: siteConfig.name, url: siteConfig.siteUrl } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Perla Toscana', item: new URL('/' + lang + '/', siteConfig.siteUrl).toString() },
+    { '@type': 'ListItem', position: 2, name: t.label, item: url }
+  ]}
+].filter(Boolean);
+---
+<BaseLayout lang={lang} title={t.title} description={t.description} path={path} alternatePaths={workStayPaths} schema={schema} socialImage={image} socialImageAlt={t.alt} socialImageWidth={1800} socialImageHeight={1200}>
+  <section class="section work-hero">
+    <div class="container work-grid">
+      <div class="work-copy">
+        <nav class="crumbs" aria-label={lang === 'it' ? 'Percorso di navigazione' : lang === 'de' ? 'Brotkrümelnavigation' : 'Breadcrumb'}>
+          <a href={'/' + lang + '/'}>{t.home}</a><span aria-hidden="true">/</span><span aria-current="page">{t.label}</span>
+        </nav>
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.intro}</p>
+        <a class="button button--whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="availability_click"><WhatsAppIcon />{t.cta}</a>
+        <a href={email} data-track="email_click">{t.email}</a>
+      </div>
+      <img class="work-photo" src={image} alt={t.alt} width="1800" height="1200" fetchpriority="high" decoding="async" />
+    </div>
+  </section>
+  <section class="section section--sand">
+    <div class="container work-copy">
+      <ul class="facts">{t.facts.map(fact => <li>{fact}</li>)}</ul>
+      <h2>{t.detailsTitle}</h2><p>{t.details}</p>
+      <h2>{t.bedsTitle}</h2><p>{t.beds}</p>
+      <p><a href={t.moreHref}>{t.more}</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container work-copy">
+      <h2>{t.areaTitle}</h2><p>{t.area}</p>
+      <p class="work-links"><a href={siteConfig.placeholders.googleMapsUrl} target="_blank" rel="noopener noreferrer">{t.map}</a><a href={t.locationHref}>{t.location}</a></p>
+    </div>
+  </section>
+  <section class="section section--sand">
+    <div class="container work-copy">
+      <h2>{t.quoteTitle}</h2><p>{t.quote}</p>
+      <div class="work-actions">
+        <a class="button button--whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="availability_click"><WhatsAppIcon />{t.cta}</a>
+        <a class="button button--call" href={siteConfig.placeholders.phoneHref} data-track="phone_click">{t.call}</a>
+        <a href={email} data-track="email_click">{t.email}</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container work-copy"><h2>{t.faqTitle}</h2><FAQBlock items={faqs} /></div>
+  </section>
+</BaseLayout>
+<style>
+  .work-hero { background: var(--color-sand); }
+  .work-grid { display:grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 64px); align-items:center; }
+  .work-copy { display:grid; gap: 18px; max-width: 930px; }
+  .crumbs, .work-links, .work-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .crumbs { font-size: .9rem; }
+  .work-photo { width:100%; height:auto; border-radius:var(--radius); box-shadow:var(--shadow-soft); }
+  .facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; list-style:none; padding:0; margin:0 0 12px; }
+  .facts li { padding:16px; background:var(--color-warm-white); border:1px solid var(--color-border); border-radius:var(--radius); font-weight:600; }
+  .work-copy .button { width:fit-content; max-width:100%; white-space:normal; text-align:center; }
+  .work-copy .button :global(svg) { width:1.25em; height:1.25em; flex-shrink:0; }
+  @media(max-width:720px) { .work-grid,.facts { grid-template-columns:1fr; } .work-actions { align-items:stretch; flex-direction:column; } }
+</style>

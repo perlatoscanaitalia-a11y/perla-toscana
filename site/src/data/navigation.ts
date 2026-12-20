@@ -1,4 +1,5 @@
 import { getBookingUrl } from './siteConfig';
+import { workStayPaths } from './workStays';
 
 export const nav = {
   it: [
@@ -7,6 +8,7 @@ export const nav = {
     { label: 'Camere', href: '/it/camere-servizi/' },
     { label: 'Galleria', href: '/it/galleria/' },
     { label: 'Come arrivare', href: '/it/posizione/' },
+    { label: 'Soggiorni di lavoro', href: workStayPaths.it },
     { label: 'Noleggio auto', href: '/it/noleggio-auto/' },
     { label: 'Cosa fare', href: '/it/cosa-fare/' },
     { label: 'Guide', href: '/guide/' },
@@ -20,6 +22,7 @@ export const nav = {
     { label: 'Rooms', href: '/en/rooms-amenities/' },
     { label: 'Gallery', href: '/en/gallery/' },
     { label: 'How to Get Here', href: '/en/location/' },
+    { label: 'Work stays', href: workStayPaths.en },
     { label: 'Car rental', href: '/en/car-rental/' },
     { label: 'Things to Do', href: '/en/what-to-do/' },
     { label: 'Guides', href: '/en/guides/' },
@@ -31,6 +34,7 @@ export const nav = {
     { label: 'Startseite', href: '/de/' },
     { label: 'Ausstattung', href: '/de/#ausstattung' },
     { label: 'Lage', href: '/de/#lage' },
+    { label: 'Berufliche Aufenthalte', href: workStayPaths.de },
     { label: 'Mietwagen', href: '/de/mietwagen/' },
     { label: 'Reiseführer', href: '/de/reisefuehrer/' },
     { label: 'Reisepläne', href: '/de/reisefuehrer/#reiseplaene-heading' },
@@ -42,6 +46,7 @@ export const nav = {
 
 export const footerLinks = {
   it: [
+    { label: 'Soggiorni di lavoro', href: workStayPaths.it },
     { label: 'Guide', href: '/guide/' },
     { label: 'Contatti', href: '/it/contatti/' },
     { label: 'Privacy Policy', href: '/it/privacy-policy/' },
@@ -51,6 +56,7 @@ export const footerLinks = {
     { label: 'Crediti fotografici', href: '/it/crediti-fotografici/' }
   ],
   en: [
+    { label: 'Work stays', href: workStayPaths.en },
     { label: 'Guides', href: '/en/guides/' },
     { label: 'Contact', href: '/en/contact/' },
     { label: 'Privacy Policy', href: '/en/privacy-policy/' },
@@ -60,6 +66,7 @@ export const footerLinks = {
     { label: 'Photo credits', href: '/en/photo-credits/' }
   ],
   de: [
+    { label: 'Berufliche Aufenthalte', href: workStayPaths.de },
     { label: 'Reiseführer', href: '/de/reisefuehrer/' },
     { label: 'Datenschutz (Englisch)', href: '/en/privacy-policy/' },
     { label: 'Cookie-Richtlinie (Englisch)', href: '/en/cookie-policy/' },

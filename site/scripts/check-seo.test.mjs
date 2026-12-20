@@ -4,6 +4,7 @@ import { mkdtemp, readdir, readFile, writeFile, mkdir, rm } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join, resolve, relative, isAbsolute } from 'node:path';
 import { checkSeo } from './check-seo.mjs';
+import { vacationRentalPaths } from '../src/data/propertyFacts.mjs';
 
 async function copyHtml(source, target) {
   await mkdir(target, { recursive: true });
@@ -25,7 +26,7 @@ test('SEO gate validates generated output and rejects technical regressions', as
     await t.test('valid generated site passes', async () => {
       const result = await checkSeo(fixture, publicRoot);
       assert.deepEqual(result.failures, []);
-      assert.equal(result.rentalCount, 7);
+      assert.equal(result.rentalCount, vacationRentalPaths.length);
     });
     const cases = [
       ['wrong legacy fallback destination', 'it/guide/figline-valdarno/index.html', (html) => html.replace('http-equiv="refresh" content="0; url=/guide/cosa-vedere-figline-valdarno/"', 'http-equiv="refresh" content="0; url=/it/"'), /invalid legacy redirect fallback/],
