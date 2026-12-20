@@ -1,4 +1,5 @@
 import { getBookingUrl } from './siteConfig';
+import { workStayPaths } from './workStays';
 
 export const nav = {
   it: [
@@ -42,6 +43,7 @@ export const nav = {
 
 export const footerLinks = {
   it: [
+    { label: 'Soggiorni di lavoro', href: workStayPaths.it },
     { label: 'Guide', href: '/guide/' },
     { label: 'Contatti', href: '/it/contatti/' },
     { label: 'Privacy Policy', href: '/it/privacy-policy/' },
@@ -51,6 +53,7 @@ export const footerLinks = {
     { label: 'Crediti fotografici', href: '/it/crediti-fotografici/' }
   ],
   en: [
+    { label: 'Work stays', href: workStayPaths.en },
     { label: 'Guides', href: '/en/guides/' },
     { label: 'Contact', href: '/en/contact/' },
     { label: 'Privacy Policy', href: '/en/privacy-policy/' },
@@ -60,6 +63,7 @@ export const footerLinks = {
     { label: 'Photo credits', href: '/en/photo-credits/' }
   ],
   de: [
+    { label: 'Berufliche Aufenthalte', href: workStayPaths.de },
     { label: 'Reiseführer', href: '/de/reisefuehrer/' },
     { label: 'Datenschutz (Englisch)', href: '/en/privacy-policy/' },
     { label: 'Cookie-Richtlinie (Englisch)', href: '/en/cookie-policy/' },

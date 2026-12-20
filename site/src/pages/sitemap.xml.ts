@@ -1,4 +1,5 @@
 import { pages } from '../data/pages';
+import { workStayPaths } from '../data/workStays';
 import { seoAlternates } from '../data/seoRoutes.mjs';
 import { guides } from '../data/guides';
 import { montecchioVesponiPages } from '../data/guideMontecchioVesponi';
@@ -28,6 +29,7 @@ export const prerender = true;
 
 export function GET() {
   const allPages = [
+    ...Object.values(workStayPaths).map(path => ({ path, alternatePath: undefined, alternatePaths: workStayPaths })),
     ...Object.values(montecchioVesponiPages),
     { path: '/it/', alternatePath: '/en/' },
     { path: '/en/', alternatePath: '/it/' },

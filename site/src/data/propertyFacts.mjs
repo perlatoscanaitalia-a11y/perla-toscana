@@ -11,7 +11,10 @@ export const propertyFacts = {
 export const vacationRentalPaths = [
   '/it/', '/en/', '/de/',
   '/it/appartamento/', '/it/casa-vacanze-vicino-firenze/',
-  '/en/the-apartment/', '/en/rooms-amenities/'
+  '/en/the-apartment/', '/en/rooms-amenities/',
+  '/it/alloggio-lavoratori-trasferta-valdarno/',
+  '/en/work-stays-valdarno/',
+  '/de/unterkunft-geschaeftsreisen-valdarno/'
 ];
 
 // Populate only after a profile can be independently associated with this property.
